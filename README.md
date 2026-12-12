@@ -10,8 +10,9 @@ Open [Signature resizer](signature-resizer/index.html) or choose **Resize** on a
 
 - Choose the width and height in pixels. The signature is centred without stretching. Auto-crop uses the visible ink on a reduced preview, so check for faint strokes and stray marks. Switch it off to keep the original framing.
 - Choose JPG for a white background or PNG for transparency. A solid colour selected in the background remover takes precedence. Turn off paper removal to keep the original paper.
-- Enter the maximum size in decimal KB (1 KB = 1,000 bytes), or leave it blank. JPG quality adjusts to fit. PNG is lossless. When the limit cannot be met, the download stays disabled and the dimensions stay fixed.
-- Check the preview and actual file size against your form. The presets are examples. The tool does not pad files to meet a minimum size. Output is limited to 4,096 pixels per side and 4,194,304 pixels in total.
+- Set either or both file size limits. Choose a 10–20 KB or 20–50 KB range, a maximum of 10, 20 or 50 KB, or enter custom whole KB values. Clear both for unrestricted size. The default is a 20 KB maximum. A download stays disabled if the output cannot fit.
+- Sizes use decimal KB (1 KB = 1,000 bytes). When possible, the minimum also covers forms using 1,024 bytes per KB. With a minimum set, the encoder tries full JPG quality first. If needed, the tool adds JPEG comment segments or private PNG ancillary chunks before the end marker and reports the padding. This leaves the encoded pixels unchanged. Re-encoding the file can remove the padding.
+- Check the preview and actual file size against your form. The presets are examples. Output is limited to 4,096 pixels per side and 4,194,304 pixels in total.
 
 ## Privacy
 

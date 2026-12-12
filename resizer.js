@@ -62,19 +62,24 @@ function drawSignature(source, options, { width, height, trim, clean, jpg }) {
 }
 
 // Keep the requested pixel dimensions even if a file cannot meet the cap.
-async function encodeSignature(canvas, { jpg, maxBytes }, current) {
+async function encodeSignature(canvas, { jpg, minBytes, maxBytes }, current) {
   const mime = jpg ? 'image/jpeg' : 'image/png';
   const encode = (quality) => new Promise(resolve => canvas.toBlob(resolve, mime, quality));
-  const first = await encode(0.98);
+  // Use the extra JPEG quality before considering padding for a minimum.
+  const qualityCeiling = minBytes ? 1 : 0.98;
+  const first = await encode(qualityCeiling);
   if (!first || first.type !== mime) throw new Error('This browser could not create the selected format.');
-  if (first.size <= maxBytes || !jpg || !current()) return first;
-  let low = 0.01, high = 0.98;
+  // For an exact target, leave room for the four-byte JPEG comment header
+  // if the encoder misses the requested size by just a few bytes.
+  const fits = size => size <= maxBytes && (size >= minBytes || size + 4 <= maxBytes);
+  if (!jpg || fits(first.size) || !current()) return first;
+  let low = 0.01, high = qualityCeiling;
   let best = await encode(low);
   if (!best || best.size > maxBytes) return best;
   for (let i = 0; i < 7 && current(); i++) {
     const quality = (low + high) / 2;
     const blob = await encode(quality);
-    if (blob && blob.size <= maxBytes) {
+    if (blob && fits(blob.size)) {
       best = blob;
       low = quality;
     } else {
@@ -83,6 +88,59 @@ async function encodeSignature(canvas, { jpg, maxBytes }, current) {
   }
   return best;
 }
+
+// Insert padding only in images we encoded ourselves. Keep the end marker
+// last so that decoders never need to tolerate bytes after the image.
+function paddingBlock(jpg, size) {
+  const bytes = new Uint8Array(size);
+  const view = new DataView(bytes.buffer);
+  if (jpg) {
+    // JPEG COM length includes the two length bytes but not the marker.
+    view.setUint16(0, 0xfffe);
+    view.setUint16(2, size - 2);
+    bytes.fill(32, 4);
+  } else {
+    // Private ancillary PNG chunk. CRC-32 covers the type and payload.
+    view.setUint32(0, size - 12);
+    bytes.set([0x72, 0x70, 0x41, 0x44], 4); // rpAD
+    let crc = 0xffffffff;
+    for (let i = 4; i < size - 4; i++) {
+      crc ^= bytes[i];
+      for (let j = 0; j < 8; j++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+    view.setUint32(size - 4, ~crc);
+  }
+  return new Blob([bytes]);
+}
+
+function meetMinimum(blob, { jpg, minBytes, maxBytes }) {
+  if (!minBytes || blob.size > maxBytes) return blob;
+  // Where the range permits it, also clear a minimum measured in 1,024-byte units.
+  const preferred = Math.ceil(minBytes * 1024 / 1000);
+  const target = preferred <= maxBytes ? preferred : minBytes;
+  if (blob.size >= target) return blob;
+  const overhead = jpg ? 4 : 12;
+  let remaining = Math.max(overhead, target - blob.size);
+  if (blob.size + remaining > maxBytes) {
+    if (blob.size >= minBytes) return blob;
+    throw new Error('The range is too narrow for file padding. Widen it or try another format.');
+  }
+  const end = blob.size - (jpg ? 2 : 12); // Before JPEG EOI or PNG IEND.
+  const parts = [blob.slice(0, end)];
+  // Reuse small blocks and stay below the JPEG segment length limit.
+  const blockSize = 60000;
+  if (remaining >= blockSize + overhead) {
+    const block = paddingBlock(jpg, blockSize);
+    while (remaining >= blockSize + overhead) {
+      parts.push(block);
+      remaining -= blockSize;
+    }
+  }
+  parts.push(paddingBlock(jpg, remaining), blob.slice(end));
+  return new Blob(parts, { type: blob.type });
+}
+
+const inKB = bytes => String(bytes / 1000);
 
 function createResizer(root) {
   const standalone = root.hasAttribute('data-standalone');
@@ -143,13 +201,21 @@ function createResizer(root) {
         </div>
         <p id="format-tip"></p>
       </fieldset>
-      <label for="limit">Maximum file size (KB)</label>
-      <div class="choices limits" role="group" aria-label="File size limit">
-        <button data-kb="10">10</button><button data-kb="20">20</button><button data-kb="50">50</button>
-        <input type="number" id="limit" min="1" max="99999" value="20" placeholder="No limit" title="Custom limit in KB. Leave blank for no limit.">
+      <div class="dimensions">
+        <label>Minimum (KB)<input type="number" id="minimum" min="0" max="99999" placeholder="None" aria-describedby="size-help"></label>
+        <span aria-hidden="true">–</span>
+        <label>Maximum (KB)<input type="number" id="limit" min="1" max="99999" value="20" placeholder="None" aria-describedby="size-help"></label>
       </div>
-      <p class="small">Leave blank for no limit. 1 KB = 1,000 bytes.</p>
+      <div class="choices limits" role="group" aria-label="File size presets in KB">
+        <button data-kb="10" aria-label="Up to 10 KB">≤10</button>
+        <button data-kb="20" aria-label="Up to 20 KB">≤20</button>
+        <button data-kb="50" aria-label="Up to 50 KB">≤50</button>
+        <button data-min="10" data-kb="20" aria-label="10 to 20 KB">10–20</button>
+        <button data-min="20" data-kb="50" aria-label="20 to 50 KB">20–50</button>
+      </div>
+      <p class="small" id="size-help">Leave either limit blank to skip it. 1 KB = 1,000 bytes.</p>
       <p id="resize-status" role="status"></p>
+      <p class="small" id="padding-note" hidden></p>
       <button class="btn" id="save" disabled>Download JPG</button>
     </section>`;
 
@@ -173,6 +239,7 @@ function createResizer(root) {
     if (resultUrl) URL.revokeObjectURL(resultUrl);
     resultUrl = null;
     status.textContent = '';
+    get('padding-note').hidden = true;
     status.classList.remove('warning');
   }
 
@@ -185,7 +252,9 @@ function createResizer(root) {
   function update() {
     invalidate();
     const width = get('width').valueAsNumber, height = get('height').valueAsNumber;
-    const limit = get('limit');
+    const minimum = get('minimum'), limit = get('limit');
+    const minBytes = Number(minimum.value) * 1000;
+    const maxBytes = limit.value ? Number(limit.value) * 1000 : Infinity;
     const jpg = get('jpg').checked;
     const trim = get('trim').checked, clean = get('clean').checked;
     const format = jpg ? 'JPG' : 'PNG';
@@ -194,15 +263,19 @@ function createResizer(root) {
       : jpg ? 'White background. Quality adjusts to fit your limit.'
       : 'Keeps transparency. PNG is lossless and may exceed the limit.';
     for (const b of root.querySelectorAll('[data-size], [data-kb]')) {
-      const selected = b.dataset.size ? b.dataset.size === `${width}x${height}` : b.dataset.kb === limit.value;
+      const selected = b.dataset.size ? b.dataset.size === `${width}x${height}`
+        : Number(b.dataset.min || 0) * 1000 === minBytes && Number(b.dataset.kb) * 1000 === maxBytes;
       b.setAttribute('aria-pressed', String(selected));
     }
     if (!get('width').validity.valid || !get('height').validity.valid || width * height > 4194304) {
       return showError('Use whole pixels from 1 to 4,096 per side and at most 4,194,304 pixels in total.');
     }
-    if (!limit.validity.valid) return showError('Use a whole number from 1 to 99,999 KB or clear the limit.');
+    if (!minimum.validity.valid || !limit.validity.valid) {
+      return showError('Use whole KB values up to 99,999. The maximum must be at least 1 KB.');
+    }
+    if (minBytes > maxBytes) return showError('The minimum cannot exceed the maximum.');
     if (!source) return;
-    const spec = { width, height, trim, clean, jpg, maxBytes: limit.value ? Number(limit.value) * 1000 : Infinity };
+    const spec = { width, height, trim, clean, jpg, minBytes, maxBytes };
     const currentVersion = version;
     const current = () => currentVersion === version;
     status.textContent = 'Preparing…';
@@ -210,20 +283,32 @@ function createResizer(root) {
       let canvas;
       try {
         canvas = drawSignature(source, options, spec);
-        const blob = await encodeSignature(canvas, spec, current);
+        const encoded = await encodeSignature(canvas, spec, current);
         if (!current()) return;
-        if (!blob) throw new Error('Could not encode this image. Try smaller dimensions.');
-        const kb = (blob.size / 1000).toFixed(3).replace(/\.?0+$/, '');
+        if (!encoded) throw new Error('Could not encode this image. Try smaller dimensions.');
+        const blob = meetMinimum(encoded, spec);
+        const kb = inKB(blob.size);
         get('result-details').textContent = `${width} × ${height} px · ${format} · ${kb} KB`;
         resultUrl = URL.createObjectURL(blob);
         if (get('original').getAttribute('aria-pressed') !== 'true') showPreview(false);
         if (blob.size > spec.maxBytes) {
           return showError(`${kb} KB exceeds the limit. ${jpg ? 'Raise the limit or reduce the dimensions.' : 'Try JPG, raise the limit or reduce the dimensions.'}`);
         }
+        if (blob.size < minBytes) return showError('Could not reach the minimum size.');
+        if (blob.size > encoded.size) {
+          const note = get('padding-note');
+          note.textContent = `Added ${inKB(blob.size - encoded.size)} KB of padding without changing the image pixels.`;
+          note.hidden = false;
+        }
         const base = source.name.replace(/\.[^.]+$/, '') || 'signature';
         result = { url: resultUrl, name: `${base}-${width}x${height}.${format.toLowerCase()}` };
         save.disabled = false;
-        status.textContent = `${kb} KB · ${limit.value ? 'Within the ' + limit.value + ' KB limit' : 'Ready to save'}`;
+        let message = 'Ready to save';
+        if (minBytes === maxBytes) message = 'Exact size';
+        else if (minBytes && limit.value) message = `Within ${minimum.value}–${limit.value} KB`;
+        else if (minBytes) message = 'Minimum met';
+        else if (limit.value) message = `Within the ${limit.value} KB limit`;
+        status.textContent = `${kb} KB · ${message}`;
       } catch (e) {
         if (current()) showError(e.message || 'Unable to resize this image.');
       } finally {
@@ -277,12 +362,14 @@ function createResizer(root) {
     update();
   });
   root.querySelectorAll('[data-kb]').forEach(b => b.onclick = () => {
+    get('minimum').value = b.dataset.min || '';
     get('limit').value = b.dataset.kb;
     update();
   });
   get('reset').onclick = () => {
     get('width').value = 140;
     get('height').value = 60;
+    get('minimum').value = '';
     get('limit').value = 20;
     get('jpg').checked = get('trim').checked = get('clean').checked = true;
     update();

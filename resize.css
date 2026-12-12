@@ -80,7 +80,8 @@ body:has(dialog[open]) { overflow: hidden; }
   min-height: 36px; justify-content: center;
 }
 #resizer input[type=number] { font: inherit; width: 100%; min-width: 0; font-size: 16px; padding: 8px 10px; }
-#resizer #limit { flex: 1.6; }
+.limits button { font-variant-numeric: tabular-nums; min-width: 0; }
+.limits button[data-min] { flex: 1.35; }
 .choices button[aria-pressed=true], .formats label:has(:checked), .choices button:hover {
   border-color: var(--accent); color: var(--accent); background: var(--soft);
 }
@@ -89,6 +90,7 @@ body:has(dialog[open]) { overflow: hidden; }
 #format-tip, .size-panel .small { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 #resize-status { font-weight: 600; color: var(--accent); font-size: 13px; margin: 14px 0 8px; min-height: 20px; }
 #resize-status.warning { color: var(--err); }
+#resizer #padding-note { margin: -2px 0 12px; }
 #save { margin-top: auto; }
 @media(max-width: 785px) {
   #resizer { grid-template-columns: minmax(0, 1fr); gap: 14px; }
