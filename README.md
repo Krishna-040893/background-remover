@@ -1,8 +1,14 @@
 # RemovePaper
 
-[Signature background remover](https://removepaper.com/) · [Signature resizer](https://removepaper.com/signature-resizer/)
+[Signature background remover](https://removepaper.com/) · [Signature resizer](https://removepaper.com/signature-resizer/) · [Stamp background remover](https://removepaper.com/stamp-background-remover/)
 
 A free, private tool that makes the white or light paper behind **signatures, company seals, logos and letterheads** transparent, so you can place them on documents, slides or websites.
+
+## Stamp background remover
+
+Open the [stamp remover](stamp-background-remover/index.html) and choose **Try a sample** to separate a blue seal from printed lines. Auto checks each image for coloured ink and keeps all ink when it finds no clear colour. Select an individual ink colour to isolate it, or choose **All ink** for a design containing colour and black. Existing transparent cutouts bypass the ink filters.
+
+Lower **Paper cleanup** to reveal faint details and increase **Ink boost** to darken them. The filters cannot reconstruct hidden strokes or distinguish two marks of the same colour. **Trim blank edges** crops the PNG after filtering. **Resize** has its own crop control and defaults to a 400 × 400 transparent PNG with no file size limit.
 
 ## Signature resizer
 
@@ -35,14 +41,15 @@ It is designed for documents on light paper. It is not a general photo backgroun
 |---|---|
 | `index.html` | Page markup and security policy |
 | `signature-resizer/index.html` | Standalone signature resizer |
-| `style.css`, `resize.css` | Layout, light and dark themes |
-| `image.js` | Local decoding and paper removal shared by both tools |
+| `stamp-background-remover/index.html`, `stamp.js` | Stamp editor, ink filters, sample seal and trimming |
+| `style.css`, `resize.css`, `stamp.css` | Layout, light and dark themes |
+| `image.js` | Local decoding and paper removal shared by all tools |
 | `app.js` | Background remover, batch previews and exports |
 | `resizer.js` | Cropping, resizing, compression and resizer controls |
 | `favicon.svg` | Site icon |
-| `robots.txt`, `sitemap.xml` | Search crawler instructions and the two public URLs |
+| `robots.txt`, `sitemap.xml` | Search crawler instructions and public URLs |
 | `vercel.json` | Permanent redirects to the preferred domain and paths |
-| `signature-background-remover.png`, `signature-resizer.png` | Link previews made with the fictional sample |
+| `signature-background-remover.png`, `signature-resizer.png`, `stamp-background-remover.png` | Link previews made with fictional samples |
 
 ## Running locally
 

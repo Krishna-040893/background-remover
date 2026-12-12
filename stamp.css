@@ -1,0 +1,82 @@
+#stamp-editor {
+  display: grid; grid-template-columns: minmax(0,1fr) 350px; gap: 20px;
+}
+.stamp-work, #stamp-settings {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+  padding: 16px; min-width: 0;
+}
+.stamp-work { display: flex; flex-direction: column; }
+#stamp-editor h2 { font-size: 19px; margin: 0; letter-spacing: -.02em; }
+#stamp-editor .link { font-weight: 600; text-decoration: none; }
+#stamp-editor .link:hover { text-decoration: underline; }
+.stamp-work .drop {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(var(--line) .75px, transparent .85px) center / 16px 16px;
+  border-width: 1.5px; border-radius: 10px;
+}
+#sample-art {
+  width: min(210px, 80%); height: auto; border-radius: 5px; transform: rotate(-5deg);
+  border: 1px solid #dad2bd; margin: 0 0 30px; box-shadow: 0 5px 14px #40342017;
+}
+#stamp-editor .drop-hint { margin-top: 5px; }
+#stamp-editor #pick { min-height: 44px; padding-inline: 22px; }
+#try-stamp { margin-top: 14px; }
+.has-images .drop { flex: none; flex-direction: row; justify-content: flex-start; padding: 0;
+  gap: 14px; flex-wrap: wrap; background: none; border: 0; }
+.has-images #drop-title, .has-images .drop-hint, .has-images #sample-art { display: none; }
+.has-images #try-stamp { margin-top: 0; }
+.stamp-work .grid { align-content: start; }
+.stamp-work .card:only-child { grid-column: 1 / -1; border: none; }
+.stamp-work .card:only-child .stage { aspect-ratio: auto; height: 320px; border-radius: 10px; }
+.stamp-work .stage canvas, .stamp-work .stage img { padding: 10px; }
+.stamp-work .card:only-child :is(.actions,.meta,.err) { padding-inline: 0; }
+.stamp-work .card:only-child .actions { padding-bottom: 0; }
+.stamp-work .card:only-child .note { display: inline; margin-right: 5px; }
+.stamp-work .card:only-child .note:empty { display: none; }
+.stamp-work .grid[data-checks=white] .stage { background: #fff; }
+#stamp-settings { padding: 22px; align-self: start; }
+#stamp-settings fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+#stamp-settings legend, .adjust label, .stamp-row label, .stamp-trim {
+  padding: 0; font-size: 14px; font-weight: 550;
+}
+.ink-options { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+.ink-options label {
+  display: flex; align-items: center; gap: 9px; cursor: pointer; font-size: 14px;
+  padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+}
+.ink-options input {
+  appearance: none; margin: 0; width: 14px; height: 14px;
+  background: var(--ink-colour); border-radius: 50%; flex-shrink: 0;
+}
+.ink-options input:checked { outline: 1.5px solid var(--accent); outline-offset: 2px; }
+.ink-options label:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ink-options label:has(:checked) {
+  border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--panel)); font-weight: 600;
+}
+.ink-options label:hover { border-color: var(--accent); }
+.ink-options [value=auto] { --ink-colour: linear-gradient(135deg,#426adb 50%,#c3d5ff 50%); }
+.ink-options [value=all] { --ink-colour: linear-gradient(135deg,#354eb5 33%,#d13e54 33% 66%,#282729 66%); }
+.ink-options [value=colour] { --ink-colour: conic-gradient(#df4444,#ffd350,#40ac77,#426adb,#9848c7,#df4444); }
+.ink-options [value=black] { --ink-colour: #262529; box-shadow: inset 0 0 0 1px #787878; }
+.ink-options [value=blue] { --ink-colour: #2151cb; }
+.ink-options [value=red] { --ink-colour: #ce3037; }
+.ink-options [value=green] { --ink-colour: #138655; }
+.ink-options [value=purple] { --ink-colour: #8744bf; }
+.adjust { display: grid; grid-template-columns: 1fr auto; margin-top: 16px; }
+.adjust output { font-size: 14px; color: var(--accent); font-weight: 600; }
+.adjust input { width: 100%; margin: 6px 0 0; grid-column: 1/-1; accent-color: var(--accent); }
+.stamp-row { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.stamp-row select { font-size: 14px; background: var(--panel); min-width: 46%; padding: 7px; }
+.stamp-trim { display: flex; align-items: center; gap: 8px; margin-top: 16px; cursor: pointer; }
+.stamp-trim input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+@media(max-width:785px) {
+  #stamp-editor { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .stamp-work, #stamp-settings { padding: 14px; }
+  #sample-art { width: 132px; margin-bottom: 20px; }
+  .stamp-work .drop { padding: 20px 6px; }
+  .has-images .drop { padding: 0; }
+  .stamp-work .card:only-child .stage { height: 235px; }
+  .ink-options label { font-size: 13px; padding: 9px 8px; }
+  .stamp-work .card:only-child .actions button { flex-grow: 1; }
+  #stamp-editor #pick { padding-inline: 14px; }
+}

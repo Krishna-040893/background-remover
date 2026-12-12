@@ -142,12 +142,14 @@ function meetMinimum(blob, { jpg, minBytes, maxBytes }) {
 
 const inKB = bytes => String(bytes / 1000);
 
-function createResizer(root) {
+function createResizer(root, stamp = false) {
   const standalone = root.hasAttribute('data-standalone');
+  const sizes = stamp ? [[200, 200], [400, 400], [600, 600]] : [[140, 60], [200, 80], [300, 100]];
+  const [defaultWidth, defaultHeight] = stamp ? sizes[1] : sizes[0];
   // This abstract pen stroke doubles as the interactive sample.
   const stroke = 'M15 80 C52 17 83 9 60 55 C41 90 19 105 34 71 C45 48 73 41 92 40 M69 90 Q101 23 113 33 C127 47 78 83 88 83 C102 84 121 43 119 55 L111 77 Q131 53 130 67 Q126 81 151 60 C169 46 172 18 160 24 C143 31 133 88 151 79 L169 62 Q155 91 182 65 Q180 79 196 65 Q203 60 215 61 M64 95 Q154 78 222 82';
   root.innerHTML = `
-    <section class="workspace" aria-label="Signature">
+    <section class="workspace" aria-label="${stamp ? 'Stamp' : 'Signature'}">
       <div id="empty" class="empty" ${standalone ? '' : 'hidden'}>
         <svg viewBox="0 0 240 120" width="172" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
           <path d="M4 25V6H23 M217 6H236V25 M4 95V114H23 M217 114H236V95"/>
@@ -178,20 +180,18 @@ function createResizer(root) {
       <p role="alert" id="file-error"></p>
       <div class="adjustments">
         <label><input type="checkbox" id="trim" checked> Auto-crop to ink</label>
-        <label><input type="checkbox" id="clean" checked> Remove paper</label>
+        <label><input type="checkbox" id="clean" checked> ${stamp ? 'Apply stamp settings' : 'Remove paper'}</label>
       </div>
     </section>
     <section class="size-panel" aria-label="Output settings">
       <div class="panel-head"><h2>Output settings</h2><button class="link" id="reset">Reset</button></div>
       <div class="dimensions">
-        <label>Width (px)<input type="number" id="width" value="140" min="1" max="4096" required></label>
+        <label>Width (px)<input type="number" id="width" value="${defaultWidth}" min="1" max="4096" required></label>
         <span aria-hidden="true">×</span>
-        <label>Height (px)<input type="number" id="height" value="60" min="1" max="4096" required></label>
+        <label>Height (px)<input type="number" id="height" value="${defaultHeight}" min="1" max="4096" required></label>
       </div>
       <div class="choices" aria-label="Size presets" role="group">
-        <button data-size="140x60">140 × 60</button>
-        <button data-size="200x80">200 × 80</button>
-        <button data-size="300x100">300 × 100</button>
+        ${sizes.map(([w, h]) => `<button data-size="${w}x${h}">${w} × ${h}</button>`).join('')}
       </div>
       <fieldset>
         <legend>File format</legend>
@@ -323,7 +323,7 @@ function createResizer(root) {
     proof.hidden = !url;
     get('pending').hidden = !!url;
     if (url) proof.src = url;
-    proof.alt = original ? 'Original signature' : 'Resized signature';
+    proof.alt = (original ? 'Original ' : 'Resized ') + (stamp ? 'stamp' : 'signature');
   }
 
   function clear() {
@@ -366,14 +366,15 @@ function createResizer(root) {
     get('limit').value = b.dataset.kb;
     update();
   });
-  get('reset').onclick = () => {
-    get('width').value = 140;
-    get('height').value = 60;
+  function reset() {
+    get('width').value = defaultWidth;
+    get('height').value = defaultHeight;
     get('minimum').value = '';
-    get('limit').value = 20;
-    get('jpg').checked = get('trim').checked = get('clean').checked = true;
+    get('limit').value = stamp ? '' : 20;
+    get(stamp ? 'png' : 'jpg').checked = get('trim').checked = get('clean').checked = true;
     update();
-  };
+  }
+  get('reset').onclick = reset;
   save.onclick = () => {
     if (!result) return;
     const link = document.createElement('a');
@@ -383,7 +384,8 @@ function createResizer(root) {
     link.click();
     link.remove();
   };
-  update();
+  if (stamp) reset();
+  else update();
   if (!standalone) return { open, clear };
 
   async function load(files) {

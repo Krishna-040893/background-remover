@@ -1,6 +1,6 @@
 'use strict';
 
-// Shared local file checks, decoding and paper removal for both tools.
+// Shared local file checks, decoding and paper removal.
 const PaperImage = (() => {
   const MAX_FILE_BYTES = 80 * 1024 * 1024;  // refuse before decoding
   const MAX_INPUT_PIXELS = 100_000_000;     // refuse after reading dimensions
@@ -90,6 +90,7 @@ const PaperImage = (() => {
   // Returns how many pixels stayed clearly visible.
   function removePaper(src, dst, opts) {
     const { paper, strength, bg, keep } = opts;
+    if (opts.extract && !keep) return opts.extract(src, dst, opts);
     const margin = (strength / 100) * MAX_MARGIN;
     const wp = paper.map((v) => Math.max(32, v - margin));
     const kr = 255 / wp[0], kg = 255 / wp[1], kb = 255 / wp[2];

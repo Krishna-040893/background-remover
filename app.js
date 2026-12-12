@@ -17,8 +17,9 @@
   };
 
   const settings = { strength: DEFAULT_STRENGTH, bg: null, paperMode: 'auto' };
+  const stamps = document.getElementById('stamp-editor') ? StampTool : null;
   const dialog = $('resize-dialog');
-  const resizer = createResizer($('resizer'));
+  const resizer = createResizer($('resizer'), !!stamps);
   function openResizer(item, opts) {
     dialog.showModal();
     resizer.open(item, opts);
@@ -38,6 +39,7 @@
       strength: snapshot.strength,
       bg: snapshot.bg,
       keep: !!item.analysis.cutout,
+      ...(stamps ? stamps.options(item, snapshot) : {}),
     };
   }
 
@@ -165,10 +167,14 @@
     updateStatus();
   }
 
-  function updateClear() { els.clear.hidden = items.length < 2; }
+  function updateClear() {
+    els.clear.hidden = items.length < 2;
+    if (stamps) $('stamp-editor').classList.toggle('has-images', items.length > 0);
+  }
 
   function updateStatus(processingIndex) {
-    const ready = items.filter((i) => i.ready).length;
+    const ready = items.filter((i) => i.ready && !i.empty).length;
+    const empty = items.filter((i) => i.ready && i.empty).length;
     const failed = items.filter((i) => i.failed).length;
     if (processingIndex) {
       els.status.textContent = `Processing image ${processingIndex} of ${items.length}…`;
@@ -176,8 +182,10 @@
     }
     const parts = [];
     if (ready) parts.push(`${ready} image${ready === 1 ? '' : 's'} ready`);
+    if (empty) parts.push(items.length === 1 ? 'No matching ink' : `${empty} with no matching ink`);
     if (failed) parts.push(`${failed} couldn't be opened`);
-    els.status.textContent = parts.length ? parts.join(', ') + '.' : '';
+    const message = parts.length ? parts.join(', ') + '.' : '';
+    if (els.status.textContent !== message) els.status.textContent = message;
   }
 
   function fail(item, msg) {
@@ -214,9 +222,10 @@
       if (source.error) return fail(item, source.error);
       const { w, h, preview } = source;
       Object.assign(item, source);
+      if (stamps) stamps.prepare(item);
       const { width: pw, height: ph } = preview;
       const [ow, oh] = fitOutput(w, h, MAX_OUTPUT_PIXELS);
-      if (ow < w || oh < h) addNote(item, `Large image: the download will be ${ow}×${oh}.`);
+      if (ow < w || oh < h) addNote(item, `Large image: download limited to ${ow}×${oh}.`);
 
       if (item.analysis.cutout) addNote(item, 'This image already has a transparent background, so it is kept as it is.');
       else if (!item.analysis.light) addNote(item, "The background doesn't look like light paper, so the result may be poor.");
@@ -226,14 +235,14 @@
       item.out = new ImageData(pw, ph);
       item.ctx = item.canvas.getContext('2d');
       const kept = render(item);
-      if (!item.analysis.cutout && kept < pw * ph * 0.0005) {
+      if (!stamps && !item.analysis.cutout && kept < pw * ph * 0.0005) {
         addNote(item, 'Almost everything was removed. Try a lower cleanup strength, or set Paper colour to Pure white.');
       }
       item.ready = true;
       item.busy.hidden = true;
       item.compareBtn.disabled = false;
-      item.downloadBtn.disabled = false;
-      item.card.querySelector('.act-resize').disabled = false;
+      item.downloadBtn.disabled = !!item.empty;
+      item.card.querySelector('.act-resize').disabled = !!item.empty;
     } catch (e) {
       console.error(e);
       fail(item, 'Something went wrong while processing this image.');
@@ -242,8 +251,10 @@
 
   function render(item) {
     if (!item.preview || item.removed) return 0;
-    const kept = removePaper(item.preview.data, item.out.data, optsFor(item));
-    item.ctx.putImageData(item.out, 0, 0);
+    const opts = optsFor(item);
+    const kept = removePaper(item.preview.data, item.out.data, opts);
+    if (stamps) stamps.render(item, opts, kept);
+    else item.ctx.putImageData(item.out, 0, 0);
     return kept;
   }
 
@@ -258,6 +269,7 @@
         if (gen !== renderGen) return;
         if (it.ready) { render(it); await yieldToBrowser(); }
       }
+      if (stamps && !running && gen === renderGen) updateStatus();
     })();
   }
 
@@ -271,12 +283,14 @@
     if (!item.ready || item.removed) return;
     const snapshot = { ...settings };
     const btn = item.downloadBtn;
+    item.exporting = true;
     btn.disabled = true;
     btn.textContent = 'Preparing…';
     item.err.textContent = '';
     exportChain = exportChain.then(() => exportItem(item, snapshot)).finally(() => {
       btn.textContent = 'Download PNG';
-      btn.disabled = item.removed;
+      item.exporting = false;
+      btn.disabled = item.removed || !!item.empty;
     });
   }
 
@@ -288,8 +302,10 @@
       if (!ctx) return null;
       ctx.drawImage(item.img, 0, 0, ow, oh);
       const data = ctx.getImageData(0, 0, ow, oh);
-      removePaper(data.data, data.data, opts);
-      ctx.putImageData(data, 0, 0);
+      const kept = removePaper(data.data, data.data, opts);
+      if (stamps && !kept) return 'No stamp ink found. Try All ink or reduce paper cleanup.';
+      if (stamps) stamps.paint(ctx, data, opts.trim);
+      else ctx.putImageData(data, 0, 0);
       return await new Promise((r) => c.toBlob(r, 'image/png'));
     } catch (e) {
       console.error(e);
@@ -312,6 +328,10 @@
       if (blob) addNote(item, `This device could only export ${ow}×${oh}.`);
     }
     if (item.removed) return;
+    if (typeof blob === 'string') {
+      item.err.textContent = blob;
+      return;
+    }
     if (!blob) {
       item.err.textContent = "Couldn't create the PNG. The image may be too large for this device's memory.";
       return;
@@ -319,7 +339,7 @@
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
     const base = item.name.replace(/\.[^.]+$/, '') || 'image';
-    a.download = opts.bg ? `${base}-clean.png` : `${base}-transparent.png`;
+    a.download = stamps ? `${base}-stamp.png` : opts.bg ? `${base}-clean.png` : `${base}-transparent.png`;
     document.body.append(a);
     a.click();
     a.remove();
@@ -339,10 +359,11 @@
     els.strengthVal.textContent = String(v);
     renderAll();
   }
-  els.strength.addEventListener('input', () => setStrength(+els.strength.value));
-  els.strengthReset.addEventListener('click', () => setStrength(DEFAULT_STRENGTH));
-
-  els.paper.addEventListener('change', () => { settings.paperMode = els.paper.value; renderAll(); });
+  if (!stamps) {
+    els.strength.addEventListener('input', () => setStrength(+els.strength.value));
+    els.strengthReset.addEventListener('click', () => setStrength(DEFAULT_STRENGTH));
+    els.paper.addEventListener('change', () => { settings.paperMode = els.paper.value; renderAll(); });
+  }
 
   function updateBg() {
     const solid = els.bgmode.value === 'color';
@@ -350,19 +371,22 @@
     settings.bg = solid ? hexToRgb(els.bgcolor.value) : null;
     renderAll();
   }
-  els.bgmode.addEventListener('change', updateBg);
-  els.bgcolor.addEventListener('input', updateBg);
+  els.bgmode?.addEventListener('change', updateBg);
+  els.bgcolor?.addEventListener('input', updateBg);
 
   els.checks.addEventListener('change', () => { els.grid.dataset.checks = els.checks.value; });
 
   // Firefox restores form values after a reload; make the state match them.
   function syncFromForm() {
+    if (stamps) stamps.sync(settings);
     settings.strength = +els.strength.value;
     els.strengthVal.textContent = els.strength.value;
     settings.paperMode = els.paper.value;
     els.grid.dataset.checks = els.checks.value;
-    updateBg();
+    if (els.bgmode) updateBg();
+    else renderAll();
   }
+  if (stamps) stamps.bind(syncFromForm, addFiles);
   syncFromForm();
   window.addEventListener('pageshow', syncFromForm);
 
@@ -373,7 +397,7 @@
   });
 
   if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-    const t = document.getElementById('drop-title');
+    const t = $('paste-hint') || $('drop-title');
     t.textContent = t.textContent.replace('Ctrl+V', '⌘V');
   }
 

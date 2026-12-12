@@ -99,10 +99,13 @@ body:has(dialog[open]) { overflow: hidden; }
   .empty svg { width: 110px; margin-bottom: 12px; }
   .proof { min-height: 145px; }
 }
-@media(max-width: 590px) {
+@media(max-width: 700px) {
   .topbar { flex-wrap: wrap; justify-content: space-between; gap: 12px 8px; }
   .topbar .brand { width: 100%; }
-  .topbar a { font-size: 13px; }
+  .topbar a:not(.brand) { flex: 1; font-size: 13px; text-align: center; text-wrap: balance; }
+  .topbar a[aria-current] { text-decoration: none; }
+}
+@media(max-width: 590px) {
   .adjustments { gap: 8px 12px; }
   #resizer .adjustments label { font-size: 13px; }
   .choices button { font-size: 12px; }

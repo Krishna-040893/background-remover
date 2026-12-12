@@ -3,6 +3,11 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/stamp-background-remover/index.html",
+      "destination": "https://removepaper.com/stamp-background-remover/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "https://removepaper.com/",
       "permanent": true

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Free Stamp Background Remover | Transparent PNG | RemovePaper</title>
+<meta name="description" content="Remove paper and black text from a coloured stamp or company seal. Strengthen faded ink, trim blank edges and download a transparent PNG free, without uploads.">
+<link rel="canonical" href="https://removepaper.com/stamp-background-remover/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/stamp-background-remover/">
+<meta property="og:title" content="Free Stamp Background Remover | Transparent PNG | RemovePaper">
+<meta property="og:description" content="Isolate coloured stamp ink from a scan and save a transparent PNG. Your image stays on your device.">
+<meta property="og:image" content="https://removepaper.com/stamp-background-remover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A sample blue stamp on lined paper and the isolated stamp on a transparent background">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Stamp background remover",
+  "url": "https://removepaper.com/stamp-background-remover/",
+  "inLanguage": "en",
+  "isPartOf": { "@id": "https://removepaper.com/#website" }
+}
+</script>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../resize.css">
+<link rel="stylesheet" href="../stamp.css">
+<script src="../image.js" defer></script>
+<script src="../resizer.js" defer></script>
+<script src="../stamp.js" defer></script>
+<script src="../app.js" defer></script>
+</head>
+<body>
+<nav class="topbar" aria-label="Tools">
+  <a class="brand" href="../"><img src="../favicon.svg" width="30" height="30" alt="">RemovePaper</a>
+  <a href="../">Background remover</a>
+  <a href="../signature-resizer/">Signature resizer</a>
+  <a href="./" aria-current="page">Stamp remover</a>
+</nav>
+<main>
+  <header>
+    <h1>Stamp background remover</h1>
+    <p class="sub">Separate a stamp or seal from paper and printed text. Save the ink as a transparent PNG without uploading your image.</p>
+    <noscript>Enable JavaScript to remove the background on your device.</noscript>
+  </header>
+  <div id="stamp-editor">
+    <section class="stamp-work" aria-label="Stamp images">
+      <div class="drop">
+        <canvas id="sample-art" width="800" height="600" aria-hidden="true"></canvas>
+        <h2 id="drop-title">Drop stamps here</h2>
+        <p class="drop-hint" id="paste-hint">PNG, JPG or WebP · Paste with Ctrl+V</p>
+        <button type="button" id="pick" class="btn">Choose images</button>
+        <button type="button" id="try-stamp" class="link">Try a sample</button>
+        <button type="button" id="clear" class="btn-quiet" hidden>Clear all</button>
+        <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      </div>
+      <div id="notice" class="notice" role="status"></div>
+      <p id="status" class="status" role="status"></p>
+      <ul id="grid" class="grid" data-checks="light" aria-label="Stamp results"></ul>
+    </section>
+    <form id="stamp-settings" autocomplete="off" aria-label="Stamp settings">
+      <div class="panel-head"><h2>Stamp settings</h2><button type="button" class="link" id="stamp-reset">Reset</button></div>
+      <fieldset>
+        <legend>Ink to keep</legend>
+        <div class="ink-options">
+          <label><input type="radio" name="ink" value="auto" checked>Auto</label>
+          <label><input type="radio" name="ink" value="all">All ink</label>
+          <label><input type="radio" name="ink" value="colour">Colour only</label>
+          <label><input type="radio" name="ink" value="black">Black</label>
+          <label><input type="radio" name="ink" value="blue">Blue</label>
+          <label><input type="radio" name="ink" value="red">Red</label>
+          <label><input type="radio" name="ink" value="green">Green</label>
+          <label><input type="radio" name="ink" value="purple">Purple</label>
+        </div>
+        <p class="help" id="ink-help">Auto keeps coloured ink when detected. For a black and colour design, choose All ink.</p>
+      </fieldset>
+      <div class="adjust">
+        <label for="strength">Paper cleanup</label>
+        <output for="strength" id="strength-val">25</output>
+        <input type="range" id="strength" min="0" max="100" value="25">
+      </div>
+      <div class="adjust">
+        <label for="boost">Ink boost</label>
+        <output for="boost" id="boost-val">20</output>
+        <input type="range" id="boost" min="0" max="100" value="20">
+      </div>
+      <div class="stamp-row">
+        <label for="paper">Paper colour</label>
+        <select id="paper"><option value="auto">Automatic</option><option value="white">Pure white</option></select>
+      </div>
+      <div class="stamp-row">
+        <label for="checks">Preview on</label>
+        <select id="checks"><option value="light">Light checks</option><option value="dark">Dark checks</option><option value="white">White</option></select>
+      </div>
+      <label class="stamp-trim"><input type="checkbox" id="trim-stamp">Trim blank edges</label>
+    </form>
+  </div>
+  <section class="guide" aria-labelledby="guide-title">
+    <div>
+      <h2 id="guide-title">How to make a stamp transparent</h2>
+      <ol>
+        <li>Choose a scan or photo of your stamp on light paper. Leave some paper visible around the outer ring.</li>
+        <li>Pick the ink colour to keep. For a blue stamp over black text, choose <strong>Blue</strong>. Use <strong>Show original</strong> to compare fine details.</li>
+        <li>Turn on <strong>Trim blank edges</strong> to remove excess space. Choose <strong>Download PNG</strong> to keep transparency or <strong>Resize</strong> to set a specific size.</li>
+      </ol>
+      <p>Working with handwriting? Try the <a href="../">signature background remover</a> or <a href="../signature-resizer/">resize a signature for a form</a>.</p>
+    </div>
+    <div>
+      <h2>Getting a clear seal</h2>
+      <details>
+        <summary>How do I bring back faint ink?</summary>
+        <p>Lower Paper cleanup until the faint strokes appear, then raise Ink boost. If the stamp fills the frame on white paper, try Pure white. Check the small lettering against the original.</p>
+      </details>
+      <details>
+        <summary>Can I remove text that crosses the stamp?</summary>
+        <p>A colour filter can separate different inks. It cannot recover details hidden by opaque text or separate two marks of the same colour. Crop away surrounding text before loading the image, or use a clearer impression.</p>
+      </details>
+      <details>
+        <summary>What happens with multiple stamps?</summary>
+        <p>Auto checks each image separately. Changing a setting applies it to all results. The preview background never appears in the downloaded PNG.</p>
+      </details>
+    </div>
+  </section>
+  <footer>
+    <p><strong>Privacy.</strong> Your images stay on your device. This tool runs in your browser with no uploads or third-party code. The host may log page visits, including IP addresses.</p>
+    <p>RemovePaper by <a href="https://www.blazenlabs.com/">Blazen Labs</a> · <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
+  </footer>
+</main>
+<dialog id="resize-dialog" aria-labelledby="resize-title">
+  <header class="dialog-head">
+    <h2 id="resize-title">Resize stamp</h2>
+    <button type="button" id="close-resizer" class="btn-quiet">Close</button>
+  </header>
+  <div id="resizer"></div>
+</dialog>
+<div class="drop-overlay" aria-hidden="true"><span>Drop to add stamps</span></div>
+</body>
+</html>
