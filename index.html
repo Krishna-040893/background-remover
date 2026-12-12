@@ -5,10 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Free Signature Background Remover | RemovePaper</title>
-<meta name="description" content="Make the white paper behind signatures, seals, logos and letterheads transparent. Free, and your images never leave your device.">
+<meta name="description" content="Remove the background from a signature, stamp or seal. Turn a photo or scan into a transparent PNG for free in your browser. No upload or sign-up.">
+<link rel="canonical" href="https://removepaper.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Signature Background Remover | RemovePaper">
-<meta property="og:description" content="Make the white paper behind signatures, seals, logos and letterheads transparent. Free, and your images never leave your device.">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/">
+<meta property="og:title" content="Free Signature Background Remover | RemovePaper">
+<meta property="og:description" content="Remove the background from a signature, stamp or seal. Turn a photo or scan into a transparent PNG for free in your browser. No upload or sign-up.">
+<meta property="og:image" content="https://removepaper.com/signature-background-remover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Blue ink on paper and the same signature on a transparent background">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://removepaper.com/#website",
+  "name": "RemovePaper",
+  "url": "https://removepaper.com/",
+  "inLanguage": "en",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Blazen Labs",
+    "url": "https://www.blazenlabs.com/"
+  }
+}
+</script>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -26,7 +49,8 @@
 <main>
   <header>
     <h1>Signature background remover</h1>
-    <p class="sub">Make the paper behind signatures, seals, logos and letterheads transparent. Everything happens on your device.</p>
+    <p class="sub">Remove paper from a signature, stamp or letterhead and save a transparent PNG. Free, with no uploads or sign-up.</p>
+    <noscript>Enable JavaScript to remove the background on your device.</noscript>
   </header>
 
   <section id="drop" class="drop" aria-labelledby="drop-title">
@@ -75,10 +99,35 @@
   <p id="status" class="status" role="status" aria-live="polite"></p>
   <ul id="grid" class="grid" data-checks="light" aria-label="Results"></ul>
 
+  <section class="guide" aria-labelledby="guide-title">
+    <div>
+      <h2 id="guide-title">How to make a signature transparent</h2>
+      <ol>
+        <li>Photograph your signature in even light or choose a scan. Leave a strip of blank paper around the ink so RemovePaper can detect the paper colour.</li>
+        <li>Keep <strong>Background</strong> set to <strong>Transparent</strong>. Switch between light and dark checks to spot any remaining paper.</li>
+        <li>Select <strong>Download PNG</strong> to keep the transparency. To crop the signature or meet a file size limit, choose <strong>Resize</strong> on the result.</li>
+      </ol>
+      <p>Already have a PNG? <a href="signature-resizer/">Resize your signature for an online form</a>.</p>
+    </div>
+    <div>
+      <h2>Getting a clean result</h2>
+      <details>
+        <summary>Why does my transparent PNG look white?</summary>
+        <p>Some viewers display transparent areas on white. Place the PNG over a coloured shape in your document. If a white box covers the shape, check that you chose Transparent and downloaded the PNG instead of taking a screenshot.</p>
+      </details>
+      <details>
+        <summary>How do I keep faint ink or a coloured seal?</summary>
+        <p>Lower <strong>Cleanup strength</strong> and compare the result with <strong>Show original</strong>. If a stamp touches the edge of a white scan, try <strong>Pure white</strong> for the paper colour. This stops the tool from sampling the stamp as paper.</p>
+      </details>
+      <details>
+        <summary>Can I use a signature from a PDF?</summary>
+        <p>Export the page as an image first, then crop it to your signature. Nearby text and lines will stay visible because the tool keeps all ink on the paper.</p>
+      </details>
+    </div>
+  </section>
   <footer>
-    <p><strong>Privacy.</strong> Your images are processed locally in your browser. This tool does not upload them and loads no third-party code. The site host may collect standard visit logs, such as IP addresses.</p>
-    <p>Works best on documents scanned or photographed on white or light paper. Very pale colours can be mistaken for paper.</p>
-    <p>Open source under the MIT licence.</p>
+    <p><strong>Privacy.</strong> Your images stay on your device. This tool runs in your browser with no uploads or third-party code. The host may log page visits, including IP addresses.</p>
+    <p>RemovePaper by <a href="https://www.blazenlabs.com/">Blazen Labs</a> · <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
   </footer>
 </main>
 <dialog id="resize-dialog" aria-labelledby="resize-title">

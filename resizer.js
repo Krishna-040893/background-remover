@@ -368,5 +368,7 @@ if (standaloneResizer) createResizer(standaloneResizer);
 
 // Folder URLs resolve to an index automatically only on a web server.
 if (location.protocol === 'file:') {
-  for (const link of document.querySelectorAll('a[href$="/"]')) link.href += 'index.html';
+  for (const link of document.querySelectorAll('a[href$="/"]')) {
+    if (link.protocol === 'file:') link.href += 'index.html';
+  }
 }

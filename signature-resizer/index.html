@@ -4,8 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Free Signature Resizer | Resize to 10, 20 or 50 KB | RemovePaper</title>
-<meta name="description" content="Crop and resize your signature to exact pixel dimensions and a maximum file size. Download a white JPG or transparent PNG. Free, private and processed on your device.">
+<title>Signature Resizer – 10, 20 or 50 KB Limits | RemovePaper</title>
+<meta name="description" content="Resize a signature to exact pixel dimensions and set a 10, 20 or 50 KB limit. Auto-crop and download a JPG or transparent PNG for free. No upload needed.">
+<link rel="canonical" href="https://removepaper.com/signature-resizer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/signature-resizer/">
+<meta property="og:title" content="Signature Resizer – 10, 20 or 50 KB Limits | RemovePaper">
+<meta property="og:description" content="Resize a signature to exact pixel dimensions and set a 10, 20 or 50 KB limit. Auto-crop and download a JPG or transparent PNG for free. No upload needed.">
+<meta property="og:image" content="https://removepaper.com/signature-resizer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sample signature fitted to a 140 × 60 pixel frame">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Signature resizer",
+  "url": "https://removepaper.com/signature-resizer/",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://removepaper.com/#website"
+  }
+}
+</script>
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
@@ -22,13 +45,39 @@
 <main>
   <header>
     <h1>Signature resizer</h1>
-    <p class="sub">Set the exact dimensions and file size limit your form asks for.</p>
+    <p class="sub">Crop your signature and set the exact pixel dimensions and maximum file size for your form. Save as JPG or PNG.</p>
   </header>
   <noscript>Enable JavaScript to resize a signature on your device.</noscript>
   <div id="resizer" data-standalone></div>
+  <section class="guide" aria-labelledby="guide-title">
+    <div>
+      <h2 id="guide-title">How to resize a signature to 20 KB or less</h2>
+      <ol>
+        <li>Choose your image and check the preview. Turn off <strong>Auto-crop to ink</strong> if you want to keep the original margins.</li>
+        <li>Enter the dimensions on your form. For example, for a 140 × 60 pixel signature, enter 140 for width and 60 for height. The resizer centres the ink without stretching it.</li>
+        <li>Select <strong>JPG</strong> if the form accepts it, then choose <strong>20</strong> under Maximum file size. Check the size shown above the download button before saving.</li>
+      </ol>
+      <p>See shadows around the ink? Adjust the <a href="../">signature background remover</a> first, then choose <strong>Resize</strong> on your result.</p>
+    </div>
+    <div>
+      <h2>Meeting form requirements</h2>
+      <details>
+        <summary>What if my form requires 10 to 20 KB?</summary>
+        <p>Set the maximum to 20 KB and check the actual size. A 7 KB file meets the maximum but misses a 10 KB minimum. RemovePaper does not add padding to files. If the form allows it, try larger pixel dimensions or a PNG.</p>
+      </details>
+      <details>
+        <summary>Should I choose JPG or PNG?</summary>
+        <p>Follow the format on your form. JPG uses a white background here and adjusts quality to fit a size limit. PNG keeps transparency when you remove the paper, but the file can be larger.</p>
+      </details>
+      <details>
+        <summary>Why is the download button disabled?</summary>
+        <p>Check the message above the button. If a PNG exceeds the limit, try JPG when permitted. For a JPG that is still too large, reduce the dimensions only if your form allows it.</p>
+      </details>
+    </div>
+  </section>
   <footer>
-    <p><strong>Private by design.</strong> Your image stays on this device. RemovePaper runs in your browser with no uploads or third-party code. The host may log page visits.</p>
-    <p>Check your form for minimum file sizes and accepted formats. For uneven paper or faint ink, adjust the <a href="../">background remover</a> first, then choose Resize.</p>
+    <p><strong>Privacy.</strong> Your images stay on your device. This tool runs in your browser with no uploads or third-party code. The host may log page visits, including IP addresses.</p>
+    <p>RemovePaper by <a href="https://www.blazenlabs.com/">Blazen Labs</a> · <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
   </footer>
 </main>
 <div class="drop-overlay" aria-hidden="true"><span>Drop a signature to resize</span></div>

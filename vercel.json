@@ -1,0 +1,38 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "https://removepaper.com/",
+      "permanent": true
+    },
+    {
+      "source": "/signature-resizer/index.html",
+      "destination": "https://removepaper.com/signature-resizer/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.removepaper.com"
+        }
+      ],
+      "destination": "https://removepaper.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "removepaper.vercel.app"
+        }
+      ],
+      "destination": "https://removepaper.com/:path*",
+      "permanent": true
+    }
+  ]
+}

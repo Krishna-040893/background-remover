@@ -1,5 +1,7 @@
 # RemovePaper
 
+[Signature background remover](https://removepaper.com/) · [Signature resizer](https://removepaper.com/signature-resizer/)
+
 A free, private tool that makes the white or light paper behind **signatures, company seals, logos and letterheads** transparent, so you can place them on documents, slides or websites.
 
 ## Signature resizer
@@ -37,6 +39,9 @@ It is designed for documents on light paper. It is not a general photo backgroun
 | `app.js` | Background remover, batch previews and exports |
 | `resizer.js` | Cropping, resizing, compression and resizer controls |
 | `favicon.svg` | Site icon |
+| `robots.txt`, `sitemap.xml` | Search crawler instructions and the two public URLs |
+| `vercel.json` | Permanent redirects to the preferred domain and paths |
+| `signature-background-remover.png`, `signature-resizer.png` | Link previews made with the fictional sample |
 
 ## Running locally
 
