@@ -1,6 +1,15 @@
-# Background Remover
+# RemovePaper
 
 A free, private tool that makes the white or light paper behind **signatures, company seals, logos and letterheads** transparent, so you can place them on documents, slides or websites.
+
+## Signature resizer
+
+Open [Signature resizer](signature-resizer/index.html) or choose **Resize** on a background removal result. The second option uses the original image and your current cleanup and background settings. No intermediate download is needed.
+
+- Choose the width and height in pixels. The signature is centred without stretching. Auto-crop uses the visible ink on a reduced preview, so check for faint strokes and stray marks. Switch it off to keep the original framing.
+- Choose JPG for a white background or PNG for transparency. A solid colour selected in the background remover takes precedence. Turn off paper removal to keep the original paper.
+- Enter the maximum size in decimal KB (1 KB = 1,000 bytes), or leave it blank. JPG quality adjusts to fit. PNG is lossless. When the limit cannot be met, the download stays disabled and the dimensions stay fixed.
+- Check the preview and actual file size against your form. The presets are examples. The tool does not pad files to meet a minimum size. Output is limited to 4,096 pixels per side and 4,194,304 pixels in total.
 
 ## Privacy
 
@@ -22,8 +31,11 @@ It is designed for documents on light paper. It is not a general photo backgroun
 | File | Purpose |
 |---|---|
 | `index.html` | Page markup and security policy |
-| `style.css` | Styles, light and dark themes |
-| `app.js` | All processing logic (no dependencies) |
+| `signature-resizer/index.html` | Standalone signature resizer |
+| `style.css`, `resize.css` | Layout, light and dark themes |
+| `image.js` | Local decoding and paper removal shared by both tools |
+| `app.js` | Background remover, batch previews and exports |
+| `resizer.js` | Cropping, resizing, compression and resizer controls |
 | `favicon.svg` | Site icon |
 
 ## Running locally

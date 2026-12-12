@@ -4,20 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Background Remover</title>
+<title>Free Signature Background Remover | RemovePaper</title>
 <meta name="description" content="Make the white paper behind signatures, seals, logos and letterheads transparent. Free, and your images never leave your device.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Background Remover">
+<meta property="og:title" content="Signature Background Remover | RemovePaper">
 <meta property="og:description" content="Make the white paper behind signatures, seals, logos and letterheads transparent. Free, and your images never leave your device.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="resize.css">
+<script src="image.js" defer></script>
+<script src="resizer.js" defer></script>
 <script src="app.js" defer></script>
 </head>
 <body>
+<nav class="topbar" aria-label="Tools">
+  <a class="brand" href="./"><img src="favicon.svg" width="30" height="30" alt="">RemovePaper</a>
+  <a href="./" aria-current="page">Background remover</a>
+  <a href="signature-resizer/">Signature resizer</a>
+</nav>
 <main>
   <header>
-    <h1>Background Remover</h1>
+    <h1>Signature background remover</h1>
     <p class="sub">Make the paper behind signatures, seals, logos and letterheads transparent. Everything happens on your device.</p>
   </header>
 
@@ -73,6 +81,13 @@
     <p>Open source under the MIT licence.</p>
   </footer>
 </main>
+<dialog id="resize-dialog" aria-labelledby="resize-title">
+  <header class="dialog-head">
+    <h2 id="resize-title">Signature resizer</h2>
+    <button type="button" id="close-resizer" class="btn-quiet">Close</button>
+  </header>
+  <div id="resizer"></div>
+</dialog>
 <div class="drop-overlay" aria-hidden="true"><span>Drop to add images</span></div>
 </body>
 </html>
