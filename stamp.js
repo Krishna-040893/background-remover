@@ -178,5 +178,5 @@ const StampTool = (() => {
     c.fillText('2026', 0, 102);
   }
 
-  return { prepare, options, paint, render, sync, bind };
+  return { prepare, options, extract, paint, render, sync, bind };
 })();

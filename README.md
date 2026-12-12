@@ -4,6 +4,15 @@
 
 A free, private tool that makes the white or light paper behind **signatures, company seals, logos and letterheads** transparent, so you can place them on documents, slides or websites.
 
+## Design system
+
+Open the [live reference](https://removepaper.com/design-system/) or [local reference](design-system/index.html) to inspect the palette, type, button hierarchy and form controls in both themes. It uses the same CSS as the tools. The reference is excluded from indexing.
+
+- Start with the semantic variables in `foundation.css`. Use `--bg` for the page, `--panel` for working surfaces, `--ink` for text and `--muted` for instructions. Pair `--accent` with `--accent-ink`. Keep the preview checkerboard independent of the page theme.
+- Use Geist for headings, instructions and controls. Reserve Caveat for handwritten hints. Keep tool titles to two or three lines and show one primary file action. Pair it with a working sample and a visible permission notice.
+- Keep the initial, settings and editing states separate. The `configured` class opens controls before selection. The `editing` class brings the active file and controls together. Removing the last file restores the demonstration. Put real user images only in the editor.
+- Test keyboard controls, 320px through desktop widths, both themes and reduced motion. The comparison responds to the arrow keys. The guide uses optional motion and the editor remains usable without GSAP.
+
 ## Stamp background remover
 
 Open the [stamp remover](stamp-background-remover/index.html) and choose **Try a sample** to separate a blue seal from printed lines. Auto checks each image for coloured ink and keeps all ink when it finds no clear colour. Select an individual ink colour to isolate it, or choose **All ink** for a design containing colour and black. Existing transparent cutouts bypass the ink filters.
@@ -25,7 +34,7 @@ Open [Signature resizer](signature-resizer/index.html) or choose **Resize** on a
 See the [privacy policy](https://removepaper.com/privacy/) and [terms of use](https://removepaper.com/terms/). Only edit and reproduce images with the necessary permission. These tools do not verify identity, certify seals or sign documents.
 
 - Images are processed locally in your browser. The tool does not upload them and contains no upload code.
-- The page loads no third-party code. As an extra safeguard, its Content Security Policy blocks scripts from opening network connections (`connect-src 'none'`) and allows resources only from the site itself.
+- All scripts and fonts are served locally. The tools use `connect-src 'none'` to block outgoing script connections. The only preference saved in session storage is a manual colour theme choice.
 - The site host may collect standard visit logs, such as IP addresses.
 - Review the notices before changing hosting, adding tracking, accepting uploads or introducing accounts or payments. Anyone deploying a separate copy should replace the operator details and describe their own data handling.
 
@@ -46,7 +55,10 @@ It is designed for documents on light paper. It is not a general photo backgroun
 | `signature-resizer/index.html` | Standalone signature resizer |
 | `stamp-background-remover/index.html`, `stamp.js` | Stamp editor, ink filters, sample seal and trimming |
 | `privacy/index.html`, `terms/index.html` | Privacy policy, permitted uses, limitations and contact details |
-| `style.css`, `resize.css`, `stamp.css` | Layout, light and dark themes |
+| `foundation.css`, `studio.css` | Theme tokens, type, shared navigation, tool layouts and guides |
+| `style.css`, `resize.css`, `stamp.css` | Controls, previews, editor and dialog styles |
+| `studio.js`, `motion.js` | Theme switch, sample artwork, before/after controls and optional guide animation |
+| `design-system/` | Interactive component reference |
 | `image.js` | Local decoding and paper removal shared by all tools |
 | `links.js` | Resolve folder links when opening files directly from disk |
 | `app.js` | Background remover, batch previews and exports |
@@ -62,4 +74,4 @@ Serve the folder with any static server, for example `python -m http.server`, th
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+RemovePaper source code is available under the [MIT licence](LICENSE). Bundled third-party assets retain their own terms. Geist and Caveat are supplied through Fontsource under the [Geist](assets/geist-LICENSE.txt) and [Caveat](assets/caveat-LICENSE.txt) SIL Open Font Licences. GSAP and ScrollTrigger 3.15.1 are distributed with this site under the [GSAP standard licence](https://gsap.com/standard-license/). Keep the notices in the distributed files.

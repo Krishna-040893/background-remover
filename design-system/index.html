@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Design system | RemovePaper</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A working reference for the colours, typography, controls and interaction patterns used by RemovePaper.">
+<meta name="color-scheme" content="light dark">
+<script src="../theme.js"></script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../resize.css">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="reference.css">
+<script src="../links.js" defer></script>
+<script src="../studio.js" defer></script>
+</head>
+<body data-tool="reference" id="top">
+<nav class="topbar" aria-label="Tools">
+  <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <div class="tabs">
+    <a href="../">Background remover</a>
+    <a href="../signature-resizer/">Signature resizer</a>
+    <a href="../stamp-background-remover/">Stamp remover</a>
+  </div>
+  <div class="utilities">
+    <a class="private" href="../privacy/"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Zm3-2V7a4 4 0 1 1 8 0v3m-4 4.5v2"/></svg>Private by design</a>
+    <button id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+</nav>
+<main>
+  <article class="reference">
+    <header>
+      <h1>RemovePaper <span>design system</span></h1>
+      <p>Use these building blocks across the image tools. Try the theme switch in the navigation to check both palettes.</p>
+    </header>
+    <section>
+      <h2>Colour</h2>
+      <ul class="palette">
+        <li><span class="swatch sw-bg"></span><strong>Paper</strong><code>--bg</code></li>
+        <li><span class="swatch sw-panel"></span><strong>Surface</strong><code>--panel</code></li>
+        <li><span class="swatch sw-ink"></span><strong>Ink</strong><code>--ink</code></li>
+        <li><span class="swatch sw-muted"></span><strong>Secondary text</strong><code>--muted</code></li>
+        <li><span class="swatch sw-accent"></span><strong>Accent</strong><code>--accent</code></li>
+        <li><span class="swatch sw-tint"></span><strong>Selection</strong><code>--tint</code></li>
+        <li><span class="swatch sw-line"></span><strong>Border</strong><code>--line</code></li>
+        <li><span class="swatch sw-err"></span><strong>Error</strong><code>--err</code></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Type</h2>
+      <div class="specimen">
+        <p class="display">Ink on paper</p>
+        <h3>Choose your image</h3>
+        <p>Geist keeps instructions and labels legible at small sizes.</p>
+        <small>PNG, JPG or WebP</small>
+        <p class="hand">Drag to compare</p>
+      </div>
+    </section>
+    <section>
+      <h2>Actions</h2>
+      <div>
+        <p>Give the main task a filled button. Use outlined buttons for secondary actions and links for navigation.</p>
+        <div class="examples">
+          <a class="btn primary" href="../"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Open editor</a>
+          <a class="btn-quiet" href="../signature-resizer/">Resize</a>
+          <button class="btn" disabled>Download PNG</button>
+          <a href="../privacy/">Privacy policy</a>
+        </div>
+      </div>
+    </section>
+    <section>
+      <h2>Controls</h2>
+      <form class="controls">
+        <div class="field field-wide"><label for="amount">Cleanup strength</label><input id="amount" type="range" min="0" max="100" value="35"></div>
+        <div class="field"><label for="surface">Background</label><select id="surface"><option>Transparent</option><option>Solid colour</option></select></div>
+        <label><input type="checkbox" checked> Trim blank edges</label>
+        <button type="reset" class="link">Reset</button>
+        <p class="help">These controls are interactive examples. They do not change your editor settings.</p>
+      </form>
+    </section>
+    <section>
+      <h2>Interaction</h2>
+      <div>
+        <p>Compare images with a pointer, touch or the arrow keys. Use the size presets to preview an output shape. Keep the editor still while someone is working.</p>
+        <p>Illustrations respond to scrolling when motion is enabled. The same information stays visible with reduced motion.</p>
+        <div class="examples"><a href="../">Background remover</a><a href="../signature-resizer/">Signature resizer</a><a href="../stamp-background-remover/">Stamp remover</a></div>
+      </div>
+    </section>
+  </article>
+  <footer>
+    <p class="policy-links"><a href="../privacy/">Privacy policy</a> <a href="../terms/">Terms of use</a> <a href="../privacy/#contact">Contact or report misuse</a></p>
+    <div class="company-details">
+      <div>
+        <p><a href="https://www.blazenlabs.com/">BLAZEN LABS (OPC) PRIVATE LIMITED</a></p>
+        <p>CIN U62011TZ2026OPC038913</p>
+        <p><strong>Registered office</strong><br>
+          62, Second Floor, Sarojini Street, Ramnagar Coimbatore,<br>
+          Coimbatore South, Coimbatore 641009, Tamil Nadu, India</p>
+      </div>
+      <address>
+        <p><strong>Queries and grievances</strong><br>
+          Krishna, Grievance Officer</p>
+        <p><a href="tel:+919629514635">+91 96295 14635</a><br>
+          <a href="mailto:contact@blazenlabs.com">contact@blazenlabs.com</a></p>
+      </address>
+    </div>
+    <p><a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
+  </footer>
+</main>
+</body>
+</html>

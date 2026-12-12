@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Signature Resizer – 10 to 20 KB or Custom Size | RemovePaper</title>
 <meta name="description" content="Resize a signature to 10–20 KB, 20–50 KB or a custom range. Set exact pixel dimensions and download a JPG or transparent PNG for free. No uploads.">
 <link rel="canonical" href="https://removepaper.com/signature-resizer/">
@@ -30,39 +30,68 @@
 }
 </script>
 <meta name="color-scheme" content="light dark">
+<script src="../theme.js"></script>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../foundation.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../resize.css">
 <script src="../image.js" defer></script>
 <script src="../resizer.js" defer></script>
+<link rel="stylesheet" href="../studio.css">
 <script src="../links.js" defer></script>
+<script src="../studio.js" defer></script>
+<script src="../assets/gsap.min.js" defer></script>
+<script src="../assets/ScrollTrigger.min.js" defer></script>
+<script src="../motion.js" defer></script>
 </head>
-<body>
+<body data-tool="size" id="top">
 <nav class="topbar" aria-label="Tools">
-  <a class="brand" href="../"><img src="../favicon.svg" width="30" height="30" alt="">RemovePaper</a>
-  <a href="../">Background remover</a>
-  <a href="./" aria-current="page">Signature resizer</a>
-  <a href="../stamp-background-remover/">Stamp remover</a>
+  <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <div class="tabs">
+    <a href="../">Background remover</a>
+    <a href="./" aria-current="page">Signature resizer</a>
+    <a href="../stamp-background-remover/">Stamp remover</a>
+  </div>
+  <div class="utilities">
+    <a class="private" href="../privacy/"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Zm3-2V7a4 4 0 1 1 8 0v3m-4 4.5v2"/></svg>Private by design</a>
+    <button id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
 </nav>
 <main>
-  <header>
-    <h1>Signature resizer</h1>
-    <p class="sub">Set the pixel dimensions and file size range your form requires. Crop and save your signature as a JPG or PNG.</p>
-    <p class="use-note" id="use-note">Use your own signature or get permission first. Check the form’s rules before submitting. <a href="../terms/">Usage rules</a> · <a href="../privacy/">Privacy</a></p>
+  <header class="hero">
+    <div class="intro">
+      <h1 class="max-w-5xl">Resize your <span>signature<svg class="ink-line" aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none"><path d="M3 19Q149 -1 296 6Q356 8 397 15C361 11 326 11 290 12Q149 7 3 19Z" fill="currentColor"/></svg></span></h1>
+      <p class="sub">Set the exact pixels and file size your form needs. Save your signature as a JPG or PNG.</p>
+      <div class="launch">
+        <button type="button" id="choose" class="btn primary" aria-describedby="use-note"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Choose image</button>
+        <button type="button" id="sample" class="demo">Try a sample <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+
+      </div>
+      <p id="paste-hint">Drag &amp; drop or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd><span class="formats-hint">PNG, JPG or WebP</span></p>
+
+      <noscript>Enable JavaScript to edit images on your device.</noscript>
+    </div>
+    <figure class="example">
+      <div class="sizing"><div class="paper-frame"><canvas id="after" width="1200" height="800" aria-label="Sample signature fitted to a rectangular frame"></canvas><i></i><i></i><i></i><i></i><span>140 × 60 px</span></div></div><figcaption>Try a size <button type="button" data-demo="140x60" aria-pressed="true">140 × 60</button><button type="button" data-demo="200x80" aria-pressed="false">200 × 80</button><button type="button" data-demo="300x100" aria-pressed="false">300 × 100</button></figcaption>
+    </figure>
   </header>
-  <noscript>Enable JavaScript to resize a signature on your device.</noscript>
-  <div id="resizer" data-standalone></div>
+  <div class="rules">
+    <p class="use-note" id="use-note">Use your own signature or get permission first. Check the form’s rules before submitting. <a href="../terms/">Usage rules</a> · <a href="../privacy/">Privacy</a></p>
+    <button id="configure" type="button" aria-expanded="false" aria-controls="resizer"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Settings</button>
+  </div>
+  <p id="file-error" role="alert"></p>
+  <div id="resizer" class="editor" data-standalone></div>
   <section class="guide" aria-labelledby="guide-title">
-    <div>
+    <div class="steps">
       <h2 id="guide-title">How to resize a signature to 10–20 KB</h2>
       <ol>
-        <li>Choose your image and check the preview. Turn off <strong>Auto-crop to ink</strong> if you want to keep the original margins.</li>
-        <li>Enter the dimensions on your form. For example, for a 140 × 60 pixel signature, enter 140 for width and 60 for height. The resizer centres the ink without stretching it.</li>
-        <li>Choose the required format and select <strong>10–20</strong>. If the form only says “up to 20 KB”, choose <strong>≤20</strong> instead. Check the final size above the download button.</li>
+        <li><div class="step-art art-0" aria-hidden="true"></div><h3>Choose a signature</h3>Choose your image and check the preview. Turn off <strong>Auto-crop to ink</strong> if you want to keep the original margins.</li>
+        <li><div class="step-art art-1" aria-hidden="true"></div><h3>Set dimensions</h3>Enter the dimensions on your form. For example, for a 140 × 60 pixel signature, enter 140 for width and 60 for height. The resizer centres the ink without stretching it.</li>
+        <li><div class="step-art art-2" aria-hidden="true"></div><h3>Set a size limit</h3>Choose the required format and select <strong>10–20</strong>. If the form only says “up to 20 KB”, choose <strong>≤20</strong> instead. Check the final size above the download button.</li>
       </ol>
       <p>See shadows around the ink? Adjust the <a href="../">signature background remover</a> first, then choose <strong>Resize</strong> on your result.</p>
     </div>
-    <div>
+    <div class="answers">
       <h2>Meeting form requirements</h2>
       <details>
         <summary>How does a small signature reach the minimum?</summary>
@@ -82,6 +111,10 @@
       </details>
     </div>
   </section>
+  <aside class="closing">
+    <div class="ink-strip" aria-hidden="true"></div>
+    <a href="#top">Resize a signature <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </aside>
   <footer>
     <p>Images stay in your browser during editing. The host may log visits, including IP addresses.</p>
     <p class="policy-links"><a href="../privacy/">Privacy policy</a> <a href="../terms/">Terms of use</a> <a href="../privacy/#contact">Contact or report misuse</a></p>

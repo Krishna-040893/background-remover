@@ -169,7 +169,7 @@
 
   function updateClear() {
     els.clear.hidden = items.length < 2;
-    if (stamps) $('stamp-editor').classList.toggle('has-images', items.length > 0);
+    document.body.classList.toggle('editing', items.length > 0);
   }
 
   function updateStatus(processingIndex) {
@@ -397,10 +397,14 @@
   });
 
   if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-    const t = $('paste-hint') || $('drop-title');
-    t.textContent = t.textContent.replace('Ctrl+V', '⌘V');
+    $('paste-hint').querySelector('kbd').textContent = '⌘';
   }
 
+  if (!stamps) $('try-signature').onclick = () => {
+    Studio.sample.toBlob(blob => {
+      if (blob) addFiles([new File([blob], 'sample-signature.png', { type: 'image/png' })]);
+    });
+  };
   els.pick.addEventListener('click', () => els.file.click());
   els.file.addEventListener('change', () => { addFiles(els.file.files); els.file.value = ''; });
 

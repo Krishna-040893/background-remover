@@ -1,0 +1,26 @@
+.reference header { padding: var(--space) 0; }
+.reference header span, .reference .hand { color: var(--accent); }
+.reference header p { max-width: 58ch; font-size: 18px; margin: 22px 0 0; }
+.reference section { padding: 44px 0; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; border-top: 1px solid var(--line); }
+.reference section > * { min-width: 0; }
+.reference h2 { font-size: clamp(26px, 3vw, 36px); }
+.reference p { max-width: 66ch; color: var(--muted); margin: 0 0 12px; }
+.reference .display { color: var(--ink); font-size: clamp(34px, 4vw, 58px); line-height: 1.1; font-weight: 675; letter-spacing: -.06em; }
+.reference .hand { font: 500 26px var(--hand); }
+.specimen, .palette li { display: grid; gap: 8px; }
+.palette { list-style: none; padding: 0; margin: 0; display: grid; gap: 20px 12px; grid-template-columns: repeat(4,minmax(0,1fr)); }
+.swatch { display: block; height: 88px; border-radius: var(--radius); border: 1px solid var(--line); }
+.palette code { font-size: 13px; color: var(--muted); }
+.examples { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; margin-top: 22px; }
+.examples .primary, .examples .btn-quiet { text-decoration: none; }
+.reference .controls { margin: 0; }
+@media(max-width: 760px) { .reference section { grid-template-columns: 1fr; } }
+@media(max-width: 500px) { .palette { grid-template-columns: 1fr 1fr; } }
+.sw-bg { background: var(--bg); }
+.sw-panel { background: var(--panel); }
+.sw-ink { background: var(--ink); }
+.sw-muted { background: var(--muted); }
+.sw-accent { background: var(--accent); }
+.sw-tint { background: var(--tint); }
+.sw-line { background: var(--line); }
+.sw-err { background: var(--err); }

@@ -146,20 +146,8 @@ function createResizer(root, stamp = false) {
   const standalone = root.hasAttribute('data-standalone');
   const sizes = stamp ? [[200, 200], [400, 400], [600, 600]] : [[140, 60], [200, 80], [300, 100]];
   const [defaultWidth, defaultHeight] = stamp ? sizes[1] : sizes[0];
-  // This abstract pen stroke doubles as the interactive sample.
-  const stroke = 'M15 80 C52 17 83 9 60 55 C41 90 19 105 34 71 C45 48 73 41 92 40 M69 90 Q101 23 113 33 C127 47 78 83 88 83 C102 84 121 43 119 55 L111 77 Q131 53 130 67 Q126 81 151 60 C169 46 172 18 160 24 C143 31 133 88 151 79 L169 62 Q155 91 182 65 Q180 79 196 65 Q203 60 215 61 M64 95 Q154 78 222 82';
   root.innerHTML = `
     <section class="workspace" aria-label="${stamp ? 'Stamp' : 'Signature'}">
-      <div id="empty" class="empty" ${standalone ? '' : 'hidden'}>
-        <svg viewBox="0 0 240 120" width="172" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-          <path d="M4 25V6H23 M217 6H236V25 M4 95V114H23 M217 114H236V95"/>
-          <path stroke="var(--ink)" d="${stroke}"/>
-        </svg>
-        <h2>Drop a signature here</h2>
-        <p>PNG, JPG or WebP · Paste with ${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V'}</p>
-        <button class="btn" id="choose" aria-describedby="use-note">Choose image</button>
-        <button class="link" id="sample">Try a sample</button>
-      </div>
       <input id="signature-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
       <div id="loaded" hidden>
         <div class="file-line">
@@ -177,7 +165,7 @@ function createResizer(root, stamp = false) {
           <button class="btn-quiet" id="original" aria-pressed="false">Show original</button>
         </div>
       </div>
-      <p role="alert" id="file-error"></p>
+      ${standalone ? '' : '<p role="alert" id="file-error"></p>'}
       <div class="adjustments">
         <label><input type="checkbox" id="trim" checked> Auto-crop to ink</label>
         <label><input type="checkbox" id="clean" checked> ${stamp ? 'Apply stamp settings' : 'Remove paper'}</label>
@@ -219,7 +207,7 @@ function createResizer(root, stamp = false) {
       <button class="btn" id="save" disabled>Download JPG</button>
     </section>`;
 
-  const get = id => root.querySelector('#' + id);
+  const get = id => (standalone ? document : root).querySelector('#' + id);
   const proof = get('proof-image');
   const status = get('resize-status');
   const save = get('save');
@@ -332,7 +320,7 @@ function createResizer(root, stamp = false) {
     if (standalone && source) URL.revokeObjectURL(source.url);
     source = options = null;
     get('loaded').hidden = true;
-    get('empty').hidden = !standalone;
+    if (standalone) document.body.classList.remove('editing');
     get('file-error').textContent = '';
     get('clean').disabled = false;
     get('actual').setAttribute('aria-pressed', 'false');
@@ -343,7 +331,7 @@ function createResizer(root, stamp = false) {
     clear();
     options = opts;
     source = { ...item, bounds: inkBounds(item, opts) };
-    get('empty').hidden = true;
+    if (standalone) document.body.classList.add('editing');
     get('loaded').hidden = false;
     get('source-name').textContent = `${item.name} · ${item.w} × ${item.h} px`;
     get('clean').disabled = opts.keep;
@@ -416,18 +404,7 @@ function createResizer(root, stamp = false) {
   file.onchange = () => { load(file.files); file.value = ''; };
   get('sample').onclick = () => {
     const id = ++readId;
-    const c = document.createElement('canvas');
-    c.width = 960;
-    c.height = 480;
-    const ctx = c.getContext('2d');
-    ctx.scale(4, 4);
-    ctx.fillStyle = '#fffdf6';
-    ctx.fillRect(0, 0, 240, 120);
-    ctx.strokeStyle = '#143480';
-    ctx.lineWidth = 2.7;
-    ctx.lineCap = 'round';
-    ctx.stroke(new Path2D(stroke));
-    c.toBlob(blob => {
+    Studio.sample.toBlob(blob => {
       if (id === readId && blob) load([new File([blob], 'sample.png', { type: 'image/png' })]);
     });
   };

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Free Signature Background Remover | RemovePaper</title>
 <meta name="description" content="Remove the background from a signature, stamp or seal. Turn a photo or scan into a transparent PNG for free in your browser. No upload or sign-up.">
 <link rel="canonical" href="https://removepaper.com/">
@@ -34,39 +34,66 @@
 }
 </script>
 <meta name="color-scheme" content="light dark">
+<script src="theme.js"></script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="foundation.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="resize.css">
 <script src="image.js" defer></script>
 <script src="resizer.js" defer></script>
 <script src="app.js" defer></script>
+<link rel="stylesheet" href="studio.css">
 <script src="links.js" defer></script>
+<script src="studio.js" defer></script>
+<script src="assets/gsap.min.js" defer></script>
+<script src="assets/ScrollTrigger.min.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
-<body>
+<body data-tool="remove" id="top">
 <nav class="topbar" aria-label="Tools">
-  <a class="brand" href="./"><img src="favicon.svg" width="30" height="30" alt="">RemovePaper</a>
-  <a href="./" aria-current="page">Background remover</a>
-  <a href="signature-resizer/">Signature resizer</a>
-  <a href="stamp-background-remover/">Stamp remover</a>
+  <a class="brand" href="./"><img src="favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <div class="tabs">
+    <a href="./" aria-current="page">Background remover</a>
+    <a href="signature-resizer/">Signature resizer</a>
+    <a href="stamp-background-remover/">Stamp remover</a>
+  </div>
+  <div class="utilities">
+    <a class="private" href="privacy/"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2Zm3-2V7a4 4 0 1 1 8 0v3m-4 4.5v2"/></svg>Private by design</a>
+    <button id="theme" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
 </nav>
 <main>
-  <header>
-    <h1>Signature background remover</h1>
-    <p class="sub">Remove paper from a signature, stamp or letterhead and save a transparent PNG. Free, with no uploads or sign-up.</p>
-    <p class="use-note" id="use-note">Only edit images you have permission to use. An edited signature does not prove consent. <a href="terms/">Usage rules</a> · <a href="privacy/">Privacy</a></p>
-    <noscript>Enable JavaScript to remove the background on your device.</noscript>
+  <header class="hero">
+    <div class="intro">
+      <h1 class="max-w-5xl">Remove signature <span>backgrounds<svg class="ink-line" aria-hidden="true" viewBox="0 0 400 22" preserveAspectRatio="none"><path d="M3 19Q149 -1 296 6Q356 8 397 15C361 11 326 11 290 12Q149 7 3 19Z" fill="currentColor"/></svg></span></h1>
+      <p class="sub">Turn a photo or scan of your signature into a transparent PNG. Free, right in your browser.</p>
+      <div class="launch">
+        <button type="button" id="pick" class="btn primary" aria-describedby="use-note"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>Choose images</button>
+        <button type="button" id="try-signature" class="demo">Try a sample <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+        <button type="button" id="clear" class="btn-quiet" hidden>Clear all</button>
+      </div>
+      <p id="paste-hint">Drag &amp; drop or paste with <kbd>Ctrl</kbd> + <kbd>V</kbd><span class="formats-hint">PNG, JPG or WebP</span></p>
+      <input type="file" id="file" accept="image/*" multiple hidden>
+      <noscript>Enable JavaScript to edit images on your device.</noscript>
+    </div>
+    <figure class="example">
+      <div class="compare">
+        <canvas id="after" width="1200" height="800" aria-hidden="true"></canvas>
+        <canvas id="before" width="1200" height="800" aria-hidden="true"></canvas>
+        <span class="tag original">Before</span><span class="tag result">After</span>
+        <div class="split"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4m8-8 4 4-4 4"/></svg></div>
+        <input type="range" id="reveal" min="0" max="100" value="48" aria-label="Compare the original on the left with the transparent result on the right" autocomplete="off">
+      </div>
+      <figcaption>Drag to compare<svg aria-hidden="true" viewBox="0 0 71 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M68 30Q26 43 6 5m0 14L5 4l14 4"/></svg></figcaption>
+    </figure>
   </header>
-
-  <section id="drop" class="drop" aria-labelledby="drop-title">
-    <p id="drop-title" class="drop-title">Drop images here, or paste with Ctrl+V</p>
-    <p class="drop-hint">PNG, JPG or WebP scans and photos of documents on light paper</p>
-    <button type="button" id="pick" class="btn" aria-describedby="use-note">Choose images</button>
-    <input type="file" id="file" accept="image/*" multiple hidden>
-  </section>
-
+  <div class="rules">
+    <p class="use-note" id="use-note">Only edit images you have permission to use. An edited signature does not prove consent. <a href="terms/">Usage rules</a> · <a href="privacy/">Privacy</a></p>
+    <button id="configure" type="button" aria-expanded="false" aria-controls="adjustments"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/></svg>Settings</button>
+  </div>
   <div id="notice" class="notice" role="status" aria-live="polite"></div>
 
-  <section class="controls" aria-label="Settings">
+  <section id="adjustments" class="editor controls" aria-label="Settings">
     <div class="field field-wide">
       <label for="strength">Cleanup strength</label>
       <input type="range" id="strength" min="0" max="100" value="35" autocomplete="off" aria-describedby="strength-help">
@@ -96,7 +123,6 @@
         <option value="dark">Dark checks</option>
       </select>
     </div>
-    <button type="button" id="clear" class="btn-quiet" hidden>Clear all</button>
     <p id="strength-help" class="help">Raise the cleanup strength to remove grey shading or paper texture. Lower it if faint ink or pale colours start to disappear.</p>
   </section>
 
@@ -104,16 +130,16 @@
   <ul id="grid" class="grid" data-checks="light" aria-label="Results"></ul>
 
   <section class="guide" aria-labelledby="guide-title">
-    <div>
+    <div class="steps">
       <h2 id="guide-title">How to make a signature transparent</h2>
       <ol>
-        <li>Photograph your signature in even light or choose a scan. Leave a strip of blank paper around the ink so RemovePaper can detect the paper colour.</li>
-        <li>Keep <strong>Background</strong> set to <strong>Transparent</strong>. Switch between light and dark checks to spot any remaining paper.</li>
-        <li>Select <strong>Download PNG</strong> to keep the transparency. To crop the signature or meet a file size limit, choose <strong>Resize</strong> on the result.</li>
+        <li><div class="step-art art-0" aria-hidden="true"></div><h3>Choose an image</h3>Photograph your signature in even light or choose a scan. Leave a strip of blank paper around the ink so RemovePaper can detect the paper colour.</li>
+        <li><div class="step-art art-1" aria-hidden="true"></div><h3>Refine the ink</h3>Keep <strong>Background</strong> set to <strong>Transparent</strong>. Switch between light and dark checks to spot any remaining paper.</li>
+        <li><div class="step-art art-2" aria-hidden="true"></div><h3>Download your PNG</h3>Select <strong>Download PNG</strong> to keep the transparency. To crop the signature or meet a file size limit, choose <strong>Resize</strong> on the result.</li>
       </ol>
       <p>Already have a PNG? <a href="signature-resizer/">Resize your signature for an online form</a>.</p>
     </div>
-    <div>
+    <div class="answers">
       <h2>Getting a clean result</h2>
       <details>
         <summary>Why does my transparent PNG look white?</summary>
@@ -129,6 +155,10 @@
       </details>
     </div>
   </section>
+  <aside class="closing">
+    <div class="ink-strip" aria-hidden="true"></div>
+    <a href="#top">Remove a background <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+  </aside>
   <footer>
     <p>Images stay in your browser during editing. The host may log visits, including IP addresses.</p>
     <p class="policy-links"><a href="privacy/">Privacy policy</a> <a href="terms/">Terms of use</a> <a href="privacy/#contact">Contact or report misuse</a></p>

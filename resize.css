@@ -1,15 +1,3 @@
-.topbar {
-  max-width: 1100px; margin: auto; display: flex; align-items: center;
-  gap: 12px 26px; padding: 18px 16px; border-bottom: 1px solid var(--line);
-}
-.topbar a { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
-.topbar .brand {
-  display: flex; align-items: center; gap: 9px; margin-right: auto;
-  font-size: 20px; letter-spacing: -.7px; color: var(--ink);
-}
-.topbar a[aria-current], .topbar a:hover, footer a { color: var(--accent); }
-.topbar a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
-.topbar + main h1 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.035em; }
 .btn:not(:disabled):hover { filter: brightness(1.1); }
 .btn-quiet:hover, .choices button:hover { border-color: var(--accent); }
 .card .actions { gap: 6px; }
@@ -36,17 +24,8 @@ body:has(dialog[open]) { overflow: hidden; }
   padding: 22px; min-width: 0; display: flex; flex-direction: column;
 }
 #resizer .workspace { padding: 16px; }
-.empty, #loaded { flex: 1; display: flex; flex-direction: column; }
-.empty {
-  min-height: 305px; justify-content: center; align-items: center;
-  border: 1.5px dashed var(--edge); border-radius: 10px; text-align: center;
-  background: radial-gradient(var(--line) .75px, transparent .85px) center / 16px 16px;
-  padding: 24px 8px;
-}
-.empty svg { color: var(--accent); margin-bottom: 24px; }
-.empty p { color: var(--muted); margin: 4px 0 18px; font-size: 14px; }
+#loaded { flex: 1; display: flex; flex-direction: column; }
 #resizer .btn { min-height: 44px; padding-inline: 22px; }
-#sample { margin-top: 14px; }
 #resizer .link { font-weight: 600; text-decoration: none; }
 #resizer .link:hover { text-decoration: underline; }
 .adjustments { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 22px; padding: 16px 0 2px; }
@@ -95,15 +74,7 @@ body:has(dialog[open]) { overflow: hidden; }
 @media(max-width: 785px) {
   #resizer { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   #resizer > section { padding: 16px; }
-  .empty { min-height: 0; padding: 18px 4px; }
-  .empty svg { width: 110px; margin-bottom: 12px; }
   .proof { min-height: 145px; }
-}
-@media(max-width: 700px) {
-  .topbar { flex-wrap: wrap; justify-content: space-between; gap: 12px 8px; }
-  .topbar .brand { width: 100%; }
-  .topbar a:not(.brand) { flex: 1; font-size: 13px; text-align: center; text-wrap: balance; }
-  .topbar a[aria-current] { text-decoration: none; }
 }
 @media(max-width: 590px) {
   .adjustments { gap: 8px 12px; }
