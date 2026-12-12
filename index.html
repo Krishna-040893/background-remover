@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Background Remover</title>
+<meta name="description" content="Make the white paper behind signatures, seals, logos and letterheads transparent. Free, and your images never leave your device.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Background Remover">
+<meta property="og:description" content="Make the white paper behind signatures, seals, logos and letterheads transparent. Free, and your images never leave your device.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Background Remover</h1>
+    <p class="sub">Make the paper behind signatures, seals, logos and letterheads transparent. Everything happens on your device.</p>
+  </header>
+
+  <section id="drop" class="drop" aria-labelledby="drop-title">
+    <p id="drop-title" class="drop-title">Drop images here, or paste with Ctrl+V</p>
+    <p class="drop-hint">PNG, JPG or WebP scans and photos of documents on light paper</p>
+    <button type="button" id="pick" class="btn">Choose images</button>
+    <input type="file" id="file" accept="image/*" multiple hidden>
+  </section>
+
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+  <section class="controls" aria-label="Settings">
+    <div class="field field-wide">
+      <label for="strength">Cleanup strength</label>
+      <input type="range" id="strength" min="0" max="100" value="35" autocomplete="off" aria-describedby="strength-help">
+      <output id="strength-val" for="strength">35</output>
+      <button type="button" id="strength-reset" class="link">Reset</button>
+    </div>
+    <div class="field">
+      <label for="paper">Paper colour</label>
+      <select id="paper" autocomplete="off">
+        <option value="auto">Detect automatically</option>
+        <option value="white">Pure white</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="bgmode">Background</label>
+      <select id="bgmode" autocomplete="off">
+        <option value="transparent">Transparent</option>
+        <option value="color">Solid colour</option>
+      </select>
+      <label for="bgcolor" class="sr-only">Background colour</label>
+      <input type="color" id="bgcolor" value="#ffffff" autocomplete="off" hidden>
+    </div>
+    <div class="field">
+      <label for="checks">Preview on</label>
+      <select id="checks" autocomplete="off">
+        <option value="light">Light checks</option>
+        <option value="dark">Dark checks</option>
+      </select>
+    </div>
+    <button type="button" id="clear" class="btn-quiet" hidden>Clear all</button>
+    <p id="strength-help" class="help">Raise the cleanup strength to remove grey shading or paper texture. Lower it if faint ink or pale colours start to disappear.</p>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <ul id="grid" class="grid" data-checks="light" aria-label="Results"></ul>
+
+  <footer>
+    <p><strong>Privacy.</strong> Your images are processed locally in your browser. This tool does not upload them and loads no third-party code. The site host may collect standard visit logs, such as IP addresses.</p>
+    <p>Works best on documents scanned or photographed on white or light paper. Very pale colours can be mistaken for paper.</p>
+    <p>Open source under the MIT licence.</p>
+  </footer>
+</main>
+<div class="drop-overlay" aria-hidden="true"><span>Drop to add images</span></div>
+</body>
+</html>
