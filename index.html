@@ -39,6 +39,7 @@
 <script src="image.js" defer></script>
 <script src="resizer.js" defer></script>
 <script src="app.js" defer></script>
+<script src="links.js" defer></script>
 </head>
 <body>
 <nav class="topbar" aria-label="Tools">
@@ -51,13 +52,14 @@
   <header>
     <h1>Signature background remover</h1>
     <p class="sub">Remove paper from a signature, stamp or letterhead and save a transparent PNG. Free, with no uploads or sign-up.</p>
+    <p class="use-note" id="use-note">Only edit images you have permission to use. An edited signature does not prove consent. <a href="terms/">Usage rules</a> · <a href="privacy/">Privacy</a></p>
     <noscript>Enable JavaScript to remove the background on your device.</noscript>
   </header>
 
   <section id="drop" class="drop" aria-labelledby="drop-title">
     <p id="drop-title" class="drop-title">Drop images here, or paste with Ctrl+V</p>
     <p class="drop-hint">PNG, JPG or WebP scans and photos of documents on light paper</p>
-    <button type="button" id="pick" class="btn">Choose images</button>
+    <button type="button" id="pick" class="btn" aria-describedby="use-note">Choose images</button>
     <input type="file" id="file" accept="image/*" multiple hidden>
   </section>
 
@@ -127,7 +129,8 @@
     </div>
   </section>
   <footer>
-    <p><strong>Privacy.</strong> Your images stay on your device. This tool runs in your browser with no uploads or third-party code. The host may log page visits, including IP addresses.</p>
+    <p>Images stay in your browser during editing. The host may log visits, including IP addresses.</p>
+    <p class="policy-links"><a href="privacy/">Privacy policy</a> <a href="terms/">Terms of use</a> <a href="privacy/#contact">Contact or report misuse</a></p>
     <p>RemovePaper by <a href="https://www.blazenlabs.com/">Blazen Labs</a> · <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
   </footer>
 </main>

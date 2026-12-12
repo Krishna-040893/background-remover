@@ -20,11 +20,14 @@ Open [Signature resizer](signature-resizer/index.html) or choose **Resize** on a
 - Sizes use decimal KB (1 KB = 1,000 bytes). When possible, the minimum also covers forms using 1,024 bytes per KB. With a minimum set, the encoder tries full JPG quality first. If needed, the tool adds JPEG comment segments or private PNG ancillary chunks before the end marker and reports the padding. This leaves the encoded pixels unchanged. Re-encoding the file can remove the padding.
 - Check the preview and actual file size against your form. The presets are examples. Output is limited to 4,096 pixels per side and 4,194,304 pixels in total.
 
-## Privacy
+## Privacy and permitted use
+
+See the [privacy policy](https://removepaper.com/privacy/) and [terms of use](https://removepaper.com/terms/). Only edit and reproduce images with the necessary permission. These tools do not verify identity, certify seals or sign documents.
 
 - Images are processed locally in your browser. The tool does not upload them and contains no upload code.
 - The page loads no third-party code. As an extra safeguard, its Content Security Policy blocks scripts from opening network connections (`connect-src 'none'`) and allows resources only from the site itself.
 - The site host may collect standard visit logs, such as IP addresses.
+- Review the notices before changing hosting, adding tracking, accepting uploads or introducing accounts or payments. Anyone deploying a separate copy should replace the operator details and describe their own data handling.
 
 ## How it works
 
@@ -42,8 +45,10 @@ It is designed for documents on light paper. It is not a general photo backgroun
 | `index.html` | Page markup and security policy |
 | `signature-resizer/index.html` | Standalone signature resizer |
 | `stamp-background-remover/index.html`, `stamp.js` | Stamp editor, ink filters, sample seal and trimming |
+| `privacy/index.html`, `terms/index.html` | Privacy policy, permitted uses, limitations and contact details |
 | `style.css`, `resize.css`, `stamp.css` | Layout, light and dark themes |
 | `image.js` | Local decoding and paper removal shared by all tools |
+| `links.js` | Resolve folder links when opening files directly from disk |
 | `app.js` | Background remover, batch previews and exports |
 | `resizer.js` | Cropping, resizing, compression and resizer controls |
 | `favicon.svg` | Site icon |

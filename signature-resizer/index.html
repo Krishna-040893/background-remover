@@ -35,6 +35,7 @@
 <link rel="stylesheet" href="../resize.css">
 <script src="../image.js" defer></script>
 <script src="../resizer.js" defer></script>
+<script src="../links.js" defer></script>
 </head>
 <body>
 <nav class="topbar" aria-label="Tools">
@@ -47,6 +48,7 @@
   <header>
     <h1>Signature resizer</h1>
     <p class="sub">Set the pixel dimensions and file size range your form requires. Crop and save your signature as a JPG or PNG.</p>
+    <p class="use-note" id="use-note">Use your own signature or get permission first. Check the form’s rules before submitting. <a href="../terms/">Usage rules</a> · <a href="../privacy/">Privacy</a></p>
   </header>
   <noscript>Enable JavaScript to resize a signature on your device.</noscript>
   <div id="resizer" data-standalone></div>
@@ -81,7 +83,8 @@
     </div>
   </section>
   <footer>
-    <p><strong>Privacy.</strong> Your images stay on your device. This tool runs in your browser with no uploads or third-party code. The host may log page visits, including IP addresses.</p>
+    <p>Images stay in your browser during editing. The host may log visits, including IP addresses.</p>
+    <p class="policy-links"><a href="../privacy/">Privacy policy</a> <a href="../terms/">Terms of use</a> <a href="../privacy/#contact">Contact or report misuse</a></p>
     <p>RemovePaper by <a href="https://www.blazenlabs.com/">Blazen Labs</a> · <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
   </footer>
 </main>

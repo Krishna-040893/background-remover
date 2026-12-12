@@ -157,7 +157,7 @@ function createResizer(root, stamp = false) {
         </svg>
         <h2>Drop a signature here</h2>
         <p>PNG, JPG or WebP · Paste with ${/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘V' : 'Ctrl+V'}</p>
-        <button class="btn" id="choose">Choose image</button>
+        <button class="btn" id="choose" aria-describedby="use-note">Choose image</button>
         <button class="link" id="sample">Try a sample</button>
       </div>
       <input id="signature-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
@@ -454,10 +454,3 @@ function createResizer(root, stamp = false) {
 
 const standaloneResizer = document.querySelector('#resizer[data-standalone]');
 if (standaloneResizer) createResizer(standaloneResizer);
-
-// Folder URLs resolve to an index automatically only on a web server.
-if (location.protocol === 'file:') {
-  for (const link of document.querySelectorAll('a[href$="/"]')) {
-    if (link.protocol === 'file:') link.href += 'index.html';
-  }
-}

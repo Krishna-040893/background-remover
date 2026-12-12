@@ -37,6 +37,19 @@ body {
 main { max-width: 1100px; margin: 0 auto; padding: 32px 16px 48px; }
 h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
 .sub { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
+.sub:has(+ .use-note) { margin-bottom: 10px; }
+.use-note { font-size: 14px; margin: 0 0 22px; }
+.use-note a, .policy a, .policy-links a { color: var(--accent); text-underline-offset: 3px; }
+.use-note a { white-space: nowrap; }
+.policy-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-weight: 600; }
+.policy { max-width: 76ch; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
+.policy h2 { font-size: 21px; margin: 28px 0 6px; letter-spacing: -.02em; }
+.policy p { margin: 0 0 12px; }
+.policy .updated { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+.policy ul { margin: 6px 0 0; padding-left: 22px; }
+.policy li + li { margin-top: 8px; }
+.policy address { font-style: normal; }
+.policy section { scroll-margin-top: 18px; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 

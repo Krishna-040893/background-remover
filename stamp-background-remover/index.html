@@ -36,6 +36,7 @@
 <script src="../resizer.js" defer></script>
 <script src="../stamp.js" defer></script>
 <script src="../app.js" defer></script>
+<script src="../links.js" defer></script>
 </head>
 <body>
 <nav class="topbar" aria-label="Tools">
@@ -48,6 +49,7 @@
   <header>
     <h1>Stamp background remover</h1>
     <p class="sub">Separate a stamp or seal from paper and printed text. Save the ink as a transparent PNG without uploading your image.</p>
+    <p class="use-note" id="use-note">Only use stamps you’re authorised to reproduce. Never use a seal to imply approval you haven’t received. <a href="../terms/">Usage rules</a> · <a href="../privacy/">Privacy</a></p>
     <noscript>Enable JavaScript to remove the background on your device.</noscript>
   </header>
   <div id="stamp-editor">
@@ -56,7 +58,7 @@
         <canvas id="sample-art" width="800" height="600" aria-hidden="true"></canvas>
         <h2 id="drop-title">Drop stamps here</h2>
         <p class="drop-hint" id="paste-hint">PNG, JPG or WebP · Paste with Ctrl+V</p>
-        <button type="button" id="pick" class="btn">Choose images</button>
+        <button type="button" id="pick" class="btn" aria-describedby="use-note">Choose images</button>
         <button type="button" id="try-stamp" class="link">Try a sample</button>
         <button type="button" id="clear" class="btn-quiet" hidden>Clear all</button>
         <input type="file" id="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
@@ -129,7 +131,8 @@
     </div>
   </section>
   <footer>
-    <p><strong>Privacy.</strong> Your images stay on your device. This tool runs in your browser with no uploads or third-party code. The host may log page visits, including IP addresses.</p>
+    <p>Images stay in your browser during editing. The host may log visits, including IP addresses.</p>
+    <p class="policy-links"><a href="../privacy/">Privacy policy</a> <a href="../terms/">Terms of use</a> <a href="../privacy/#contact">Contact or report misuse</a></p>
     <p>RemovePaper by <a href="https://www.blazenlabs.com/">Blazen Labs</a> · <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a></p>
   </footer>
 </main>
