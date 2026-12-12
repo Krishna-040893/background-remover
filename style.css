@@ -48,7 +48,6 @@ h1 { font-size: 26px; line-height: 1.2; margin: 0 0 6px; }
 .policy .updated { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
 .policy ul { margin: 6px 0 0; padding-left: 22px; }
 .policy li + li { margin-top: 8px; }
-.policy address { font-style: normal; }
 .policy section { scroll-margin-top: 18px; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
@@ -186,9 +185,20 @@ input[type=color] { padding: 0 2px; width: 42px; height: 32px; }
 
 footer {
   margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line);
-  color: var(--muted); font-size: 13px; max-width: 75ch;
+  color: var(--muted); font-size: 14px;
 }
 footer p { margin: 0 0 8px; }
+.company-details {
+  display: grid; grid-template-columns: 3fr 2fr; gap: 12px 28px;
+  margin: 18px 0 12px; overflow-wrap: anywhere;
+}
+.company-details address { font-style: normal; }
+.company-details strong, .company-details div a { color: var(--ink); font-weight: 600; }
+.company-details a { text-underline-offset: 3px; }
+.company-details a:hover { color: var(--accent); }
+@media (max-width: 740px) {
+  .company-details { grid-template-columns: minmax(0, 1fr); }
+}
 
 @media (max-width: 520px) {
   main { padding-top: 20px; }
