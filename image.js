@@ -87,15 +87,15 @@ const PaperImage = (() => {
   // comes from the distance to white, and the ink colour is un-mixed from the
   // white so edges stay smooth. `src` and `dst` may be the same array.
   // `opts.keep` copies pixels unchanged (existing cut-outs).
-  // Returns how many pixels stayed clearly visible.
-  function removePaper(src, dst, opts) {
+  // Count nontransparent pixels separately from high-contrast ink.
+  function removePaper(src, dst, opts, stats) {
     const { paper, strength, bg, keep } = opts;
     if (opts.extract && !keep) return opts.extract(src, dst, opts);
     const margin = (strength / 100) * MAX_MARGIN;
     const wp = paper.map((v) => Math.max(32, v - margin));
     const kr = 255 / wp[0], kg = 255 / wp[1], kb = 255 / wp[2];
     const br = bg ? bg[0] : 0, bgG = bg ? bg[1] : 0, bb = bg ? bg[2] : 0;
-    let kept = 0;
+    let kept = 0, strongest = 0;
     for (let i = 0; i < src.length; i += 4) {
       let R, G, B, A;
       if (keep) {
@@ -116,7 +116,9 @@ const PaperImage = (() => {
           }
         }
       }
-      if (A > 0.1) kept++;
+      // Count actual ink before compositing. Even faint strokes can survive export.
+      if (Math.round(A * 255)) kept++;
+      if (A > strongest) strongest = A;
       if (bg) {
         dst[i] = R * A + br * (1 - A);
         dst[i + 1] = G * A + bgG * (1 - A);
@@ -126,13 +128,14 @@ const PaperImage = (() => {
         dst[i] = R; dst[i + 1] = G; dst[i + 2] = B; dst[i + 3] = A * 255;
       }
     }
+    if (stats) stats.faint = kept > 0 && strongest < 0.10;
     return kept;
   }
 
   function rejectReason(file) {
     const t = file.type || '';
     if (t === 'image/svg+xml' || /\.svg$/i.test(file.name)) return 'SVG files are not supported. Convert to PNG first.';
-    if (t === 'application/pdf' || /\.pdf$/i.test(file.name)) return 'PDFs are not supported. Export or screenshot the page as PNG or JPG first.';
+    if (t === 'application/pdf' || /\.pdf$/i.test(file.name)) return 'This tool edits images. Save the page with PDF to images first, then choose that file.';
     if (!(t.startsWith('image/') || (!t && IMAGE_EXT.test(file.name)))) return 'Not an image file.';
     if (file.size > MAX_FILE_BYTES) return 'File is larger than 80 MB.';
     return null;
@@ -155,7 +158,7 @@ const PaperImage = (() => {
     try {
       img = await loadImage(url);
     } catch {
-      return { error: "Couldn't open this image. It may be damaged or in an unsupported format." };
+      return { error: "Couldn't open this image. It may be damaged or in an unsupported format. Try a PNG, JPG or WebP copy." };
     }
     const w = img.naturalWidth, h = img.naturalHeight;
     if (!w || !h) return { error: "Couldn't read this image's size." };

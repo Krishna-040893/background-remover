@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11141b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' blob:; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Fund Flow Statement Generator for Excel | RemovePaper</title>
+<meta name="description" content="Calculate funds from operations and the change in working capital. Reconcile sources and uses of funds, then download the statement and schedules in Excel.">
+<link rel="canonical" href="https://removepaper.com/fund-flow-statement/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/fund-flow-statement/">
+<meta property="og:title" content="Fund Flow Statement Generator for Excel | RemovePaper">
+<meta property="og:description" content="Calculate funds from operations and the change in working capital. Reconcile sources and uses of funds, then download the statement and schedules in Excel.">
+<meta property="og:image" content="https://removepaper.com/assets/share/fund-flow-statement.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fund flow statement on RemovePaper">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://removepaper.com/fund-flow-statement/#page",
+  "name": "Fund flow statement",
+  "url": "https://removepaper.com/fund-flow-statement/",
+  "description": "Calculate funds from operations and the change in working capital. Reconcile sources and uses of funds, then download the statement and schedules in Excel.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://removepaper.com/#website"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "position": 1,
+        "name": "RemovePaper",
+        "item": "https://removepaper.com/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 2,
+        "name": "All tools",
+        "item": "https://removepaper.com/tools/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 3,
+        "name": "Fund flow statement",
+        "item": "https://removepaper.com/fund-flow-statement/",
+        "@type": "ListItem"
+      }
+    ]
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://removepaper.com/assets/share/fund-flow-statement.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "@id": "https://removepaper.com/fund-flow-statement/#tool",
+    "url": "https://removepaper.com/fund-flow-statement/",
+    "name": "Fund flow statement",
+    "description": "Calculate funds from operations and the change in working capital. Reconcile sources and uses of funds, then download the statement and schedules in Excel.",
+    "operatingSystem": "Any",
+    "applicationCategory": "BusinessApplication",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../tools.css">
+<script src="../links.js" defer></script>
+<script src="../studio.js" defer></script>
+<link rel="stylesheet" href="../calculator.css">
+<script src="../calculations.js" defer></script>
+<script src="../assets/sheets/xlsx.full.min.js" defer></script>
+<script src="../sheet-io.js" defer></script>
+<script src="../working-capital.js" defer></script>
+<script src="../calculator.js" defer></script>
+</head>
+<body id="top" data-tool="fundFlow">
+<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="topbar" aria-label="Main navigation">
+  <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <a class="all-tools" href="../tools/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+  <div class="shortcuts">
+    <a href="../tools/#organise">PDF tools</a>
+    <a href="../tools/#images">Signatures &amp; stamps</a>
+    <a href="../tools/#accounts">Banking &amp; GST</a>
+    <a href="../tools/#tax">Calculators</a>
+  </div>
+  <div class="utilities">
+    <button class="nav-find" type="button" aria-label="Find a tool" aria-keyshortcuts="/" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><span>Find a tool</span><kbd>/</kbd></button>
+    <button id="theme" type="button" aria-label="Switch colour theme"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+  <div id="tool-panel" hidden>
+    <div class="nav-panel-head">
+      <label class="menu-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input id="menu-query" type="search" aria-label="Filter all tools" placeholder="Search 74 tools" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+      <a class="directory-link" href="../tools/">View directory<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <button type="button" class="panel-close" aria-label="Close tools menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <span class="sr-only" id="menu-status" role="status"></span>
+    <div class="menu-grid">
+    <div class="nav-column">
+      <section class="nav-group" data-group="organise">
+        <h2><button type="button" aria-controls="nav-organise" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11v14H4zM9 21h11V7"/></svg>Organise PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-organise" class="nav-items">
+        <a href="../pdf-bundle-builder/">PDF bundle builder</a>
+        <a href="../merge-pdf/">Merge PDFs</a>
+        <a href="../split-pdf/">Split PDF</a>
+        <a href="../rotate-pdf/">Rotate PDF</a>
+        <a href="../unlock-pdf/">Unlock PDF</a>
+        <a href="../compress-pdf/">Compress PDF</a>
+        <a href="../add-bookmarks-to-pdf/">Add bookmarks to PDF</a>
+        <a href="../reorder-pdf/">Reorder PDF</a>
+        <a href="../extract-pdf-pages/">Extract PDF pages</a>
+        <a href="../delete-pdf-pages/">Delete PDF pages</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="audit">
+        <h2><button type="button" aria-controls="nav-audit" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8l1 1 2-3m2 2h3M8 15l1 1 2-3m2 2h3"/></svg>Audit &amp; receivables<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-audit" class="nav-items">
+        <a href="../audit-sampling/">Audit sampling</a>
+        <a href="../duplicate-invoice-finder/">Duplicate invoice finder</a>
+        <a href="../voucher-sequence-gap-checker/">Voucher sequence gap checker</a>
+        <a href="../receivables-ageing-analysis/">Receivables ageing analysis</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="prepare">
+        <h2><button type="button" aria-controls="nav-prepare" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z"/></svg>Edit PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-prepare" class="nav-items">
+        <a href="../add-page-numbers/">Add page numbers</a>
+        <a href="../watermark-pdf/">Watermark PDF</a>
+        <a href="../add-text-to-pdf/">Add text to PDF</a>
+        <a href="../add-qr-code-to-pdf/">Add QR code to PDF</a>
+        <a href="../overlay-pdf/">Overlay PDF</a>
+        <a href="../resize-pdf/">Resize PDF pages</a>
+        <a href="../crop-pdf/">Crop PDF pages</a>
+        <a href="../redact-pdf/">Redact PDF</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="company">
+        <h2><button type="button" aria-controls="nav-company" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V4h10v17M15 9h4v12M8 8h4M8 12h4M8 16h4"/></svg>Company meetings &amp; filings<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-company" class="nav-items">
+        <a href="../quorum-calculator/">Meeting quorum calculator</a>
+        <a href="../agm-due-date-calculator/">AGM due date calculator</a>
+        <a href="../meeting-notice-calculator/">Meeting notice calculator</a>
+        <a href="../resolution-voting-calculator/">Resolution voting calculator</a>
+        <a href="../roc-annual-filing-due-date-calculator/">ROC annual filing due dates</a>
+        <a href="../roc-annual-filing-fee-calculator/">ROC annual filing fees</a>
+        <a href="../adt-1-due-date-calculator/">ADT-1 due date calculator</a>
+        <a href="../mgt-14-due-date-calculator/">MGT-14 due date calculator</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="convert">
+        <h2><button type="button" aria-controls="nav-convert" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>Convert files<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-convert" class="nav-items">
+        <a href="../images-to-pdf/">Images to PDF</a>
+        <a href="../pdf-to-images/">PDF to images</a>
+        <a href="../pdf-to-excel/">PDF to Excel</a>
+        <a href="../pdf-ocr/">PDF OCR</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="forms">
+        <h2><button type="button" aria-controls="nav-forms" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Forms &amp; metadata<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-forms" class="nav-items">
+        <a href="../fill-pdf-form/">Fill PDF forms</a>
+        <a href="../flatten-pdf/">Flatten PDF forms</a>
+        <a href="../edit-pdf-metadata/">Edit PDF metadata</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="images">
+        <h2><button type="button" aria-controls="nav-images" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c8-2 10-15 6-15C4 3 3 22 10 18l5-6c-1 7 3 5 7 2"/></svg>Signatures &amp; stamps<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-images" class="nav-items">
+        <a href="../signature-background-remover/">Remove signature background</a>
+        <a href="../signature-resizer/">Signature resizer</a>
+        <a href="../stamp-background-remover/">Remove stamp background</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="accounts">
+        <h2><button type="button" aria-controls="nav-accounts" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18L12 3 3 9M6 12v6m6-6v6m6-6v6M3 21h18"/></svg>Banking &amp; GST<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-accounts" class="nav-items">
+        <a href="../bank-statement-converter/">Bank statement converter</a>
+        <a href="../tally-export/">Tally XML export</a>
+        <a href="../annual-financial-summary/">Annual financial summary</a>
+        <a href="../hsn-sac-search/">HSN &amp; SAC code search</a>
+        <a href="../gstr-1-reconciliation/">GSTR-1 reconciliation</a>
+        <a href="../gstr-2b-reconciliation/">GSTR-2A / 2B reconciliation</a>
+        <a href="../gstr-9-annual-return-helper/">GSTR-9 annual return helper</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="tax">
+        <h2><button type="button" aria-controls="nav-tax" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Tax calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-tax" class="nav-items">
+        <a href="../gst-calculator/">GST calculator</a>
+        <a href="../e-way-bill-validity-calculator/">E-way bill validity calculator</a>
+        <a href="../gst-interest-late-fee-calculator/">GST interest &amp; late fee</a>
+        <a href="../gst-reverse-charge-calculator/">GST reverse charge</a>
+        <a href="../gst-composition-calculator/">GST composition scheme</a>
+        <a href="../gst-tds-calculator/">GST TDS calculator</a>
+        <a href="../gst-tcs-calculator/">GST TCS calculator</a>
+        <a href="../gst-refund-calculator/">GST refund calculator</a>
+        <a href="../gst-place-of-supply/">GST place of supply</a>
+        <a href="../tds-calculator/">TDS calculator</a>
+        <a href="../professional-tax-calculator/">Professional tax calculator</a>
+        <a href="../salary-tds-calculator/">Salary TDS calculator</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="finance">
+        <h2><button type="button" aria-controls="nav-finance" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4m6 4V8m6 8V4"/></svg>Finance calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-finance" class="nav-items">
+        <a href="../emi-calculator/">Loan EMI calculator</a>
+        <a href="../dscr-calculator/">DSCR calculator</a>
+        <a href="../break-even-calculator/">Break-even calculator</a>
+        <a href="../financial-ratios/">Financial ratios</a>
+        <a href="../irr-npv-calculator/">IRR and NPV calculator</a>
+        <a href="../depreciation-calculator/">Depreciation calculator</a>
+        <a href="../cash-flow-statement/">Cash flow statement</a>
+        <a href="../drawing-power-calculator/">Drawing power calculator</a>
+        <a href="../mpbf-calculator/">MPBF calculator</a>
+        <a href="../fund-flow-statement/" aria-current="page">Fund flow statement</a>
+        <a href="../cma-report-generator/">CMA report generator</a>
+        <a href="../collateral-coverage-calculator/">Collateral coverage calculator</a>
+        <a href="../interest-during-construction-calculator/">Interest during construction</a>
+        <a href="../project-sensitivity-analysis/">Project sensitivity analysis</a>
+        <a href="../project-viability-scorecard/">Project viability scorecard</a>
+        </div>
+      </section>
+    </div>
+    </div>
+    <p class="menu-empty" hidden>No tools found. Try “merge”, “signature” or “GST”.</p>
+    <div class="nav-panel-foot">
+      <a href="../privacy/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Files stay on your device</a>
+      <span><kbd>Esc</kbd> Close</span>
+      <a class="directory-link" href="../tools/">View all 74 tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</nav>
+</header>
+<main id="main" class="calculator">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">RemovePaper</a><a href="../tools/">All tools</a><span aria-current="page">Fund flow statement</span></nav>
+  <header class="calc-intro">
+    <h1>Fund flow <span>statement</span></h1>
+    <p>Prepare a fund flow statement and a schedule of changes in working capital. Enter opening and closing balances, then check how funds from operations and financing explain the change. Download both schedules in Excel.</p>
+  </header>
+  <noscript>Enable JavaScript to calculate in this tab.</noscript>
+  <div class="calculator-grid">
+    <section class="entry" aria-labelledby="details">
+      <div class="entry-head"><h2 id="details">Statement period</h2><button type="button" class="link" id="example">Reset example</button></div>
+      <a class="jump" href="#results">View results ↓</a>
+      <form id="inputs" autocomplete="off" novalidate>
+        <label class="field"><span>Opening balance date</span><input class="control" type="date" name="start" id="start" value="2025-03-31"></label>
+        <label class="field"><span>Closing balance date</span><input class="control" type="date" name="end" id="end" value="2026-03-31"></label>
+        <fieldset class="wide dp-fields">
+          <legend>Working capital</legend>
+          <small>Use the same classification at both dates. Include short-term bank borrowing in current liabilities.</small>
+          <div class="dp-pair">
+            <label class="field"><span>Opening current assets</span><span class="control"><i aria-hidden="true">₹</i><input id="startAssets" name="startAssets" inputmode="decimal" maxlength="22" value="2000000" spellcheck="false"></span></label>
+            <label class="field"><span>Closing current assets</span><span class="control"><i aria-hidden="true">₹</i><input id="endAssets" name="endAssets" inputmode="decimal" maxlength="22" value="2500000" spellcheck="false"></span></label>
+            <label class="field"><span>Opening current liabilities</span><span class="control"><i aria-hidden="true">₹</i><input id="startCL" name="startCL" inputmode="decimal" maxlength="22" value="900000" spellcheck="false"></span></label>
+            <label class="field"><span>Closing current liabilities</span><span class="control"><i aria-hidden="true">₹</i><input id="endCL" name="endCL" inputmode="decimal" maxlength="22" value="1100000" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide dp-fields">
+          <legend>Funds from operations</legend>
+          <small>Use negative amounts for losses. Enter other adjustments as additions or deductions, excluding depreciation and disposal gains already entered.</small>
+          <div class="dp-pair">
+            <label class="field"><span>Profit after tax</span><span class="control"><i aria-hidden="true">₹</i><input id="profit" name="profit" inputmode="text" maxlength="22" value="400000" spellcheck="false"></span></label>
+            <label class="field"><span>Depreciation</span><span class="control"><i aria-hidden="true">₹</i><input id="dep" name="dep" inputmode="decimal" maxlength="22" value="100000" spellcheck="false"></span></label>
+            <label class="field"><span>Gain on asset sale</span><span class="control"><i aria-hidden="true">₹</i><input id="gain" name="gain" inputmode="text" maxlength="22" value="20000" spellcheck="false"></span></label>
+            <label class="field"><span>Other adjustments</span><span class="control"><i aria-hidden="true">₹</i><input id="adjust" name="adjust" inputmode="text" maxlength="22" value="0" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide dp-fields">
+          <legend>Other sources</legend>
+          <small>Use the full proceeds from sales of non-current assets. Enter zero where a line does not apply.</small>
+          <div class="dp-pair">
+            <label class="field"><span>Capital raised</span><span class="control"><i aria-hidden="true">₹</i><input id="equity" name="equity" inputmode="decimal" maxlength="22" value="100000" spellcheck="false"></span></label>
+            <label class="field"><span>Long-term borrowing</span><span class="control"><i aria-hidden="true">₹</i><input id="loans" name="loans" inputmode="decimal" maxlength="22" value="300000" spellcheck="false"></span></label>
+            <label class="field"><span>Asset sale proceeds</span><span class="control"><i aria-hidden="true">₹</i><input id="sale" name="sale" inputmode="decimal" maxlength="22" value="70000" spellcheck="false"></span></label>
+            <label class="field"><span>Other sources</span><span class="control"><i aria-hidden="true">₹</i><input id="otherIn" name="otherIn" inputmode="decimal" maxlength="22" value="0" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide dp-fields">
+          <legend>Applications</legend>
+          <small>Include payments from working capital. Exclude direct exchanges of non-current assets for shares or debt.</small>
+          <div class="dp-pair">
+            <label class="field"><span>Non-current asset purchases</span><span class="control"><i aria-hidden="true">₹</i><input id="capex" name="capex" inputmode="decimal" maxlength="22" value="500000" spellcheck="false"></span></label>
+            <label class="field"><span>Long-term principal repaid</span><span class="control"><i aria-hidden="true">₹</i><input id="repaid" name="repaid" inputmode="decimal" maxlength="22" value="100000" spellcheck="false"></span></label>
+            <label class="field"><span>Dividends or drawings</span><span class="control"><i aria-hidden="true">₹</i><input id="paid" name="paid" inputmode="decimal" maxlength="22" value="50000" spellcheck="false"></span></label>
+            <label class="field"><span>Other applications</span><span class="control"><i aria-hidden="true">₹</i><input id="otherOut" name="otherOut" inputmode="decimal" maxlength="22" value="0" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="entry-foot"><a class="jump" href="#results">View results ↓</a><small id="scope">Your figures stay in this tab.</small><button class="link" type="button" id="clear">Clear values</button></div>
+    </section>
+    <section class="summary" id="results" tabindex="-1" aria-label="Calculation results">
+      <p id="problem" role="alert" hidden></p>
+      <div id="answer" hidden>
+        <div aria-live="polite" aria-atomic="true"><h2 id="metric"></h2><strong id="value"></strong></div>
+        <div id="visual"></div>
+        <dl id="breakdown"></dl>
+        <p id="explanation"></p>
+        <button type="button" class="btn primary" id="download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download fund flow workbook</button>
+      </div>
+    </section>
+  </div>
+  <p class="calc-note">Example values are shown on first use. Results are estimates. Verify the inputs and assumptions before relying on them.</p>
+  <section id="report" hidden>
+    <h2>Workbook preview</h2>
+    <div id="schedules"></div>
+  </section>
+  <section class="method">
+    <h2>Fund flow statement example using two balance sheets</h2>
+    <div><p>Opening net working capital is ₹20 lakh less ₹9 lakh, or ₹11 lakh. Closing net working capital is ₹25 lakh less ₹11 lakh, or ₹14 lakh. That ₹3 lakh increase is an application of funds.</p>
+    <p>Add ₹1 lakh depreciation to ₹4 lakh profit and take out the ₹20,000 disposal gain. This gives ₹4.8 lakh from operations. Capital raised, new loans and asset proceeds bring total sources to ₹9.5 lakh.</p>
+    <p>Applications before the working capital change are ₹6.5 lakh. The remaining ₹3 lakh matches the increase. A negative operating result appears as an application, and a decrease in working capital appears as a source.</p>
+    <p class="references">See <a href="https://www.icmai.in/upload/Students/Syllabus2022/Inter_Stdy_Mtrl/P11_160824.pdf#page=173" rel="noopener noreferrer" target="_blank">ICMAI’s study material on fund flow</a>. This worksheet uses the net working capital approach.</p></div>
+  </section>
+  <section class="answers">
+    <h2>Common questions</h2>
+    <details><summary>Is an increase in working capital a source or an application?</summary><p>An increase is an application in this statement. The example has ₹9.5 lakh of sources and ₹6.5 lakh of other uses. Adding the ₹3 lakh increase to applications brings both sides to ₹9.5 lakh. A decrease goes on the sources side.</p></details>
+    <details><summary>Can I use the Excel download to investigate a mismatch?</summary><p>Yes. The workbook retains the signed difference even if the statement is unreconciled. Compare the working capital schedule with both balance sheets, then trace each source and use. Correct the inputs here and download a fresh copy to recalculate.</p></details>
+    <details><summary>How does a fund flow statement differ from cash flow?</summary><p>Fund flow tracks changes in current assets less current liabilities. The <a href="../cash-flow-statement/">cash flow statement</a> tracks cash receipts and payments. A credit sale can change working capital before a customer pays.</p></details>
+    <details><summary>Why is the disposal gain subtracted?</summary><p>Profit already includes the gain. Remove it from operating funds and show the full sale proceeds as a source. Enter a disposal loss as a negative gain.</p></details>
+    <details><summary>What does an unreconciled difference mean?</summary><p>The difference equals sources less applications less the recorded change in working capital. Check non-cash entries, unrecorded repayments and balance classifications. The Summary and Fund flow sheets flag any difference. Even when the arithmetic reconciles, check each entry against your accounts.</p></details>
+  </section>
+  <nav class="related" aria-label="Related tools"><a href="../tools/">All tools</a>
+    <a href="../cash-flow-statement/">Cash flow statement</a>
+    <a href="../cma-report-generator/">CMA report generator</a>
+    <a href="../mpbf-calculator/">MPBF calculator</a>
+    <a href="../financial-ratios/">Financial ratios</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <div class="footer-brand">
+        <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+        <p>Free tools for everyday office work. No account or uploads needed.</p>
+        <a class="browse-link" href="../tools/">Explore all 74 tools <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div>
+        <h2>Documents</h2>
+        <a href="../tools/#organise">Organise PDFs</a>
+        <a href="../tools/#prepare">Edit PDFs</a>
+        <a href="../tools/#convert">Convert files</a>
+        <a href="../tools/#forms">Forms &amp; metadata</a>
+      </div>
+      <div>
+        <h2>Office tools</h2>
+        <a href="../tools/#images">Signatures &amp; stamps</a>
+        <a href="../tools/#accounts">Banking &amp; GST</a>
+        <a href="../tools/#audit">Audit &amp; receivables</a>
+        <a href="../tools/#company">Company meetings &amp; filings</a>
+        <a href="../tools/#tax">Tax calculators</a>
+        <a href="../tools/#finance">Finance calculators</a>
+      </div>
+      <div>
+        <h2>Help &amp; policies</h2>
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+        <a href="../privacy/#contact">Contact or report misuse</a>
+        <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a>
+      </div>
+    </div>
+    <div class="company-details">
+      <div>
+        <a href="https://www.blazenlabs.com/">BLAZEN LABS (OPC) PRIVATE LIMITED</a>
+        <p>CIN U62011TZ2026OPC038913</p>
+      </div>
+      <div>
+        <strong>Registered office</strong>
+        <p>62, Second Floor, Sarojini Street, Ramnagar Coimbatore,<br> Coimbatore South, Coimbatore 641009, Tamil Nadu, India</p>
+      </div>
+      <address>
+        <strong>Queries and grievances</strong>
+        <p>Krishna, Grievance Officer<br><a href="tel:+919629514635">+91 96295 14635</a> · <a href="mailto:contact@blazenlabs.com">contact@blazenlabs.com</a></p>
+      </address>
+    </div>
+    <div class="footer-end">
+      <p><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span>Calculations run in your browser. The host may log visits, including IP addresses.</span></p>
+      <a href="#top">Back to top <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

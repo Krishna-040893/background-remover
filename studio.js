@@ -10,6 +10,10 @@ const Studio = (() => {
     theme.title = 'Switch to ' + (isDark() ? 'light' : 'dark') + ' mode';
     theme.setAttribute('aria-label', theme.title);
     theme.classList.toggle('night', isDark());
+    for (const meta of document.querySelectorAll('meta[name=theme-color]')) {
+      const dark = document.documentElement.dataset.theme ? isDark() : meta.media.includes('dark');
+      meta.content = dark ? '#11141b' : '#fafaf8';
+    }
   }
   labelTheme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', labelTheme);
@@ -18,13 +22,14 @@ const Studio = (() => {
     try { sessionStorage.setItem('rp-theme', document.documentElement.dataset.theme); } catch { /* Tab only. */ }
     labelTheme();
   };
-  if (!$('configure')) return {};
+  if (!$('after')) return {};
 
   const kind = document.body.dataset.tool;
   const stamp = kind === 'stamp';
   const size = kind === 'size';
   const configure = $('configure');
-  configure.onclick = () => {
+  // The homepage shows the comparison without an editor.
+  if (configure) configure.onclick = () => {
     const expanded = document.body.classList.toggle('configured');
     configure.setAttribute('aria-expanded', expanded);
     if (expanded) document.querySelector('.editor').scrollIntoView({ block: 'nearest' });
@@ -143,10 +148,12 @@ const Studio = (() => {
     canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
     target.append(canvas);
   }
-  miniature($('guide-title'), after);
-  miniature(document.querySelector('.art-0'), sample);
-  miniature(document.querySelector('.art-1'), after);
-  miniature(document.querySelector('.art-2'), after);
+  if (configure) {
+    miniature($('guide-title'), after);
+    miniature(document.querySelector('.art-0'), sample);
+    miniature(document.querySelector('.art-1'), after);
+    miniature(document.querySelector('.art-2'), after);
+  }
   const strip = document.querySelector('.ink-strip');
   for (let i = 0; i < 10; i++) miniature(strip, after);
   return { sample };

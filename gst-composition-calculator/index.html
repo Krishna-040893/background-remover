@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11141b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' blob:; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GST Composition Scheme Calculator for CMP-08 | RemovePaper</title>
+<meta name="description" content="Estimate quarterly GST composition tax for CMP-08. Check PAN-wide turnover limits, calculate the levy for one registration and download a CSV breakdown.">
+<link rel="canonical" href="https://removepaper.com/gst-composition-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/gst-composition-calculator/">
+<meta property="og:title" content="GST Composition Scheme Calculator for CMP-08 | RemovePaper">
+<meta property="og:description" content="Estimate quarterly GST composition tax for CMP-08. Check PAN-wide turnover limits, calculate the levy for one registration and download a CSV breakdown.">
+<meta property="og:image" content="https://removepaper.com/assets/share/gst-composition-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GST composition scheme on RemovePaper">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://removepaper.com/gst-composition-calculator/#page",
+  "name": "GST composition scheme",
+  "url": "https://removepaper.com/gst-composition-calculator/",
+  "description": "Estimate quarterly GST composition tax for CMP-08. Check PAN-wide turnover limits, calculate the levy for one registration and download a CSV breakdown.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://removepaper.com/#website"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "position": 1,
+        "name": "RemovePaper",
+        "item": "https://removepaper.com/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 2,
+        "name": "All tools",
+        "item": "https://removepaper.com/tools/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 3,
+        "name": "GST composition scheme",
+        "item": "https://removepaper.com/gst-composition-calculator/",
+        "@type": "ListItem"
+      }
+    ]
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://removepaper.com/assets/share/gst-composition-calculator.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "@id": "https://removepaper.com/gst-composition-calculator/#tool",
+    "url": "https://removepaper.com/gst-composition-calculator/",
+    "name": "GST composition scheme",
+    "description": "Estimate quarterly GST composition tax for CMP-08. Check PAN-wide turnover limits, calculate the levy for one registration and download a CSV breakdown.",
+    "operatingSystem": "Any",
+    "applicationCategory": "BusinessApplication",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../tools.css">
+<script src="../links.js" defer></script>
+<script src="../studio.js" defer></script>
+<link rel="stylesheet" href="../calculator.css">
+<script src="../calculations.js" defer></script>
+<script src="../calculator.js" defer></script>
+</head>
+<body id="top" data-tool="composition">
+<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="topbar" aria-label="Main navigation">
+  <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <a class="all-tools" href="../tools/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+  <div class="shortcuts">
+    <a href="../tools/#organise">PDF tools</a>
+    <a href="../tools/#images">Signatures &amp; stamps</a>
+    <a href="../tools/#accounts">Banking &amp; GST</a>
+    <a href="../tools/#tax">Calculators</a>
+  </div>
+  <div class="utilities">
+    <button class="nav-find" type="button" aria-label="Find a tool" aria-keyshortcuts="/" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><span>Find a tool</span><kbd>/</kbd></button>
+    <button id="theme" type="button" aria-label="Switch colour theme"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+  <div id="tool-panel" hidden>
+    <div class="nav-panel-head">
+      <label class="menu-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input id="menu-query" type="search" aria-label="Filter all tools" placeholder="Search 74 tools" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+      <a class="directory-link" href="../tools/">View directory<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <button type="button" class="panel-close" aria-label="Close tools menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <span class="sr-only" id="menu-status" role="status"></span>
+    <div class="menu-grid">
+    <div class="nav-column">
+      <section class="nav-group" data-group="organise">
+        <h2><button type="button" aria-controls="nav-organise" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11v14H4zM9 21h11V7"/></svg>Organise PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-organise" class="nav-items">
+        <a href="../pdf-bundle-builder/">PDF bundle builder</a>
+        <a href="../merge-pdf/">Merge PDFs</a>
+        <a href="../split-pdf/">Split PDF</a>
+        <a href="../rotate-pdf/">Rotate PDF</a>
+        <a href="../unlock-pdf/">Unlock PDF</a>
+        <a href="../compress-pdf/">Compress PDF</a>
+        <a href="../add-bookmarks-to-pdf/">Add bookmarks to PDF</a>
+        <a href="../reorder-pdf/">Reorder PDF</a>
+        <a href="../extract-pdf-pages/">Extract PDF pages</a>
+        <a href="../delete-pdf-pages/">Delete PDF pages</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="audit">
+        <h2><button type="button" aria-controls="nav-audit" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8l1 1 2-3m2 2h3M8 15l1 1 2-3m2 2h3"/></svg>Audit &amp; receivables<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-audit" class="nav-items">
+        <a href="../audit-sampling/">Audit sampling</a>
+        <a href="../duplicate-invoice-finder/">Duplicate invoice finder</a>
+        <a href="../voucher-sequence-gap-checker/">Voucher sequence gap checker</a>
+        <a href="../receivables-ageing-analysis/">Receivables ageing analysis</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="prepare">
+        <h2><button type="button" aria-controls="nav-prepare" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z"/></svg>Edit PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-prepare" class="nav-items">
+        <a href="../add-page-numbers/">Add page numbers</a>
+        <a href="../watermark-pdf/">Watermark PDF</a>
+        <a href="../add-text-to-pdf/">Add text to PDF</a>
+        <a href="../add-qr-code-to-pdf/">Add QR code to PDF</a>
+        <a href="../overlay-pdf/">Overlay PDF</a>
+        <a href="../resize-pdf/">Resize PDF pages</a>
+        <a href="../crop-pdf/">Crop PDF pages</a>
+        <a href="../redact-pdf/">Redact PDF</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="company">
+        <h2><button type="button" aria-controls="nav-company" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V4h10v17M15 9h4v12M8 8h4M8 12h4M8 16h4"/></svg>Company meetings &amp; filings<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-company" class="nav-items">
+        <a href="../quorum-calculator/">Meeting quorum calculator</a>
+        <a href="../agm-due-date-calculator/">AGM due date calculator</a>
+        <a href="../meeting-notice-calculator/">Meeting notice calculator</a>
+        <a href="../resolution-voting-calculator/">Resolution voting calculator</a>
+        <a href="../roc-annual-filing-due-date-calculator/">ROC annual filing due dates</a>
+        <a href="../roc-annual-filing-fee-calculator/">ROC annual filing fees</a>
+        <a href="../adt-1-due-date-calculator/">ADT-1 due date calculator</a>
+        <a href="../mgt-14-due-date-calculator/">MGT-14 due date calculator</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="convert">
+        <h2><button type="button" aria-controls="nav-convert" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>Convert files<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-convert" class="nav-items">
+        <a href="../images-to-pdf/">Images to PDF</a>
+        <a href="../pdf-to-images/">PDF to images</a>
+        <a href="../pdf-to-excel/">PDF to Excel</a>
+        <a href="../pdf-ocr/">PDF OCR</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="forms">
+        <h2><button type="button" aria-controls="nav-forms" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Forms &amp; metadata<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-forms" class="nav-items">
+        <a href="../fill-pdf-form/">Fill PDF forms</a>
+        <a href="../flatten-pdf/">Flatten PDF forms</a>
+        <a href="../edit-pdf-metadata/">Edit PDF metadata</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="images">
+        <h2><button type="button" aria-controls="nav-images" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c8-2 10-15 6-15C4 3 3 22 10 18l5-6c-1 7 3 5 7 2"/></svg>Signatures &amp; stamps<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-images" class="nav-items">
+        <a href="../signature-background-remover/">Remove signature background</a>
+        <a href="../signature-resizer/">Signature resizer</a>
+        <a href="../stamp-background-remover/">Remove stamp background</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="accounts">
+        <h2><button type="button" aria-controls="nav-accounts" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18L12 3 3 9M6 12v6m6-6v6m6-6v6M3 21h18"/></svg>Banking &amp; GST<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-accounts" class="nav-items">
+        <a href="../bank-statement-converter/">Bank statement converter</a>
+        <a href="../tally-export/">Tally XML export</a>
+        <a href="../annual-financial-summary/">Annual financial summary</a>
+        <a href="../hsn-sac-search/">HSN &amp; SAC code search</a>
+        <a href="../gstr-1-reconciliation/">GSTR-1 reconciliation</a>
+        <a href="../gstr-2b-reconciliation/">GSTR-2A / 2B reconciliation</a>
+        <a href="../gstr-9-annual-return-helper/">GSTR-9 annual return helper</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="tax">
+        <h2><button type="button" aria-controls="nav-tax" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Tax calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-tax" class="nav-items">
+        <a href="../gst-calculator/">GST calculator</a>
+        <a href="../e-way-bill-validity-calculator/">E-way bill validity calculator</a>
+        <a href="../gst-interest-late-fee-calculator/">GST interest &amp; late fee</a>
+        <a href="../gst-reverse-charge-calculator/">GST reverse charge</a>
+        <a href="../gst-composition-calculator/" aria-current="page">GST composition scheme</a>
+        <a href="../gst-tds-calculator/">GST TDS calculator</a>
+        <a href="../gst-tcs-calculator/">GST TCS calculator</a>
+        <a href="../gst-refund-calculator/">GST refund calculator</a>
+        <a href="../gst-place-of-supply/">GST place of supply</a>
+        <a href="../tds-calculator/">TDS calculator</a>
+        <a href="../professional-tax-calculator/">Professional tax calculator</a>
+        <a href="../salary-tds-calculator/">Salary TDS calculator</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="finance">
+        <h2><button type="button" aria-controls="nav-finance" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4m6 4V8m6 8V4"/></svg>Finance calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-finance" class="nav-items">
+        <a href="../emi-calculator/">Loan EMI calculator</a>
+        <a href="../dscr-calculator/">DSCR calculator</a>
+        <a href="../break-even-calculator/">Break-even calculator</a>
+        <a href="../financial-ratios/">Financial ratios</a>
+        <a href="../irr-npv-calculator/">IRR and NPV calculator</a>
+        <a href="../depreciation-calculator/">Depreciation calculator</a>
+        <a href="../cash-flow-statement/">Cash flow statement</a>
+        <a href="../drawing-power-calculator/">Drawing power calculator</a>
+        <a href="../mpbf-calculator/">MPBF calculator</a>
+        <a href="../fund-flow-statement/">Fund flow statement</a>
+        <a href="../cma-report-generator/">CMA report generator</a>
+        <a href="../collateral-coverage-calculator/">Collateral coverage calculator</a>
+        <a href="../interest-during-construction-calculator/">Interest during construction</a>
+        <a href="../project-sensitivity-analysis/">Project sensitivity analysis</a>
+        <a href="../project-viability-scorecard/">Project viability scorecard</a>
+        </div>
+      </section>
+    </div>
+    </div>
+    <p class="menu-empty" hidden>No tools found. Try “merge”, “signature” or “GST”.</p>
+    <div class="nav-panel-foot">
+      <a href="../privacy/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Files stay on your device</a>
+      <span><kbd>Esc</kbd> Close</span>
+      <a class="directory-link" href="../tools/">View all 74 tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</nav>
+</header>
+<main id="main" class="calculator">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">RemovePaper</a><a href="../tools/">All tools</a><span aria-current="page">GST composition scheme</span></nav>
+  <header class="calc-intro">
+    <h1>GST composition <span>scheme calculator</span></h1>
+    <p>Estimate quarterly composition tax for your CMP-08 working papers. Check turnover across the PAN, then enter the quarterly base for one GST registration.</p>
+  </header>
+  <noscript>Enable JavaScript to calculate in this tab.</noscript>
+  <div class="calculator-grid">
+    <section class="entry" aria-labelledby="details">
+      <div class="entry-head"><h2 id="details">Composition details</h2><button type="button" class="link" id="example">Reset example</button></div>
+      <form id="inputs" autocomplete="off" novalidate>
+        <label class="field wide"><span>Category</span><select id="scheme" name="scheme"><option value="other">Trader or other eligible supplier · 1%</option><option value="manufacturer">Eligible manufacturer · 1%</option><option value="restaurant">Eligible restaurant · 5%</option><option value="services">Section 10(2A) · 6%</option></select></label>
+        <label class="field wide"><span>Annual limit and registration it comes from</span><select id="band" name="band" aria-describedby="band-help"><option value="standard">General · ₹1.5 crore</option><option value="lower">This registration · ₹75 lakh</option><option value="lowerOther">Other registration · ₹75 lakh</option></select></label>
+        <p class="rule wide" id="rule"></p>
+        <small class="wide" id="band-help">The ₹75 lakh limit covers Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura and Uttarakhand. Choose “This registration” if it is in a listed state. Choose “Other registration” only if you have verified that a listed-state registration under the same PAN limits this estimate.</small>
+        <label class="field"><span>Previous FY turnover</span><span class="control"><i aria-hidden="true">₹</i><input name="prior" id="prior" inputmode="decimal" maxlength="22" value="4500000" autocomplete="off" spellcheck="false"></span></label>
+        <label class="field"><span>Current FY to date</span><span class="control"><i aria-hidden="true">₹</i><input name="ytd" id="ytd" inputmode="decimal" maxlength="22" value="3200000" autocomplete="off" spellcheck="false"></span></label>
+        <small class="wide">Use aggregate turnover across India for the same PAN. Include this quarter in the current financial year.</small>
+        <label class="field wide"><span><span id="basis">Taxable supplies in this state or UT this quarter</span></span><span class="control"><i aria-hidden="true">₹</i><input name="base" id="base" inputmode="decimal" maxlength="22" value="800000" autocomplete="off" spellcheck="false"></span></label>
+        <label class="field wide"><span>Tax for the registration being calculated</span><select id="region" name="region"><option value="state">CGST + SGST</option><option value="ut">CGST + UTGST</option></select></label>
+      </form>
+      <div class="entry-foot"><a class="jump" href="#results">View results ↓</a><small id="scope">For eligible periods only. Verify your scheme and turnover basis.</small><button class="link" type="button" id="clear">Clear values</button></div>
+    </section>
+    <section class="summary" id="results" tabindex="-1" aria-label="Calculation results">
+      <p id="problem" role="alert" hidden></p>
+      <div id="answer" hidden>
+        <div aria-live="polite" aria-atomic="true"><h2 id="metric"></h2><strong id="value"></strong></div>
+        <div id="visual"></div>
+        <dl id="breakdown"></dl>
+        <p id="explanation"></p>
+        <button type="button" class="btn primary" id="download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download summary CSV</button>
+      </div>
+    </section>
+  </div>
+  <p class="calc-note">Example values are shown on first use. Results are estimates. Verify the inputs and assumptions before relying on them.</p>
+  
+  <section class="method">
+    <h2>Which turnover goes into the quarterly levy?</h2>
+    <div><p>For a trader or another eligible supplier under section 10(1) other than a manufacturer or qualifying restaurant, use taxable supplies of goods and services in the state or UT. For an eligible manufacturer or qualifying restaurant use turnover in the state or UT. For section 10(2A) use turnover of supplies in the state or UT. Apply the relevant exclusions before entering the amount.</p>
+    <p>The combined levy is 1% for eligible manufacturers and other regular composition suppliers, 5% for qualifying restaurant supplies and 6% for section 10(2A). On a quarterly base of ₹8,00,000 at 1%, the estimate is ₹8,000, split into two shares of ₹4,000.</p>
+    <p>Rule 7 rates shown here apply from 1 April 2020. Each component uses half the combined rate on the quarterly base, rounded separately to the nearest paisa. Check final rounding and other liabilities before preparing CMP-08.</p>
+    <p>Check the <a href="https://www.gstcouncil.gov.in/sites/default/files/2024-05/notfctn-14-central-tax-english-2019.pdf" target="_blank" rel="noopener noreferrer">listed states in Notification 14/2019</a> and the common PAN requirements in <a href="https://www.indiacode.nic.in/indiacode/bitstream/123456789/15689/1/A2017-12.pdf" target="_blank" rel="noopener noreferrer">section 10 of the CGST Act</a>.</p>
+    <p class="references">Reviewed 15 December 2026 · <a href="https://www.tgct.gov.in/tgportal/GST/GstHandbook/Composition_GST_%28Feb%2026%29.pdf#page=35" rel="noreferrer noopener" target="_blank">Composition handbook · section 10 and Rule 7</a></p></div>
+  </section>
+  <section class="answers">
+    <h2>GST composition and CMP-08 questions</h2>
+    <details><summary>Do I use annual turnover or quarterly sales for CMP-08?</summary><p>Use annual figures for the limit checks. In the trader example, the previous year’s ₹45 lakh and current year’s ₹32 lakh are separate checks. The levy uses the quarterly taxable base of ₹8 lakh. At the example rate of 1%, the result is ₹8,000.</p></details>
+    <details><summary>Does passing the turnover check confirm composition eligibility?</summary><p>No. Check your activities, registration history, restrictions on supplies and eligibility across the PAN. The general limit is ₹1.5 crore, with ₹75 lakh for specified states. Section 10(2A) uses a separate ₹50 lakh limit.</p></details>
+    <details><summary>What happens if I cross the limit during the quarter?</summary><p>Check the exact date the scheme ceases to apply. This calculator stops at an excess because a single quarterly rate could overstate or understate tax.</p></details>
+    <details><summary>Does the composition rate cover reverse charge?</summary><p>Estimate inward supplies liable to reverse charge separately using the <a href="../gst-reverse-charge-calculator/">RCM calculator</a>. The composition rate here only applies to the quarterly outward base.</p></details>
+  </section>
+  <nav class="related" aria-label="Related tools"><a href="../tools/">All tools</a>
+    <a href="../gst-calculator/">GST calculator</a>
+    <a href="../gst-reverse-charge-calculator/">GST reverse charge</a>
+    <a href="../hsn-sac-search/">HSN &amp; SAC code search</a>
+    <a href="../annual-financial-summary/">Annual financial summary</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <div class="footer-brand">
+        <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+        <p>Free tools for everyday office work. No account or uploads needed.</p>
+        <a class="browse-link" href="../tools/">Explore all 74 tools <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div>
+        <h2>Documents</h2>
+        <a href="../tools/#organise">Organise PDFs</a>
+        <a href="../tools/#prepare">Edit PDFs</a>
+        <a href="../tools/#convert">Convert files</a>
+        <a href="../tools/#forms">Forms &amp; metadata</a>
+      </div>
+      <div>
+        <h2>Office tools</h2>
+        <a href="../tools/#images">Signatures &amp; stamps</a>
+        <a href="../tools/#accounts">Banking &amp; GST</a>
+        <a href="../tools/#audit">Audit &amp; receivables</a>
+        <a href="../tools/#company">Company meetings &amp; filings</a>
+        <a href="../tools/#tax">Tax calculators</a>
+        <a href="../tools/#finance">Finance calculators</a>
+      </div>
+      <div>
+        <h2>Help &amp; policies</h2>
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+        <a href="../privacy/#contact">Contact or report misuse</a>
+        <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a>
+      </div>
+    </div>
+    <div class="company-details">
+      <div>
+        <a href="https://www.blazenlabs.com/">BLAZEN LABS (OPC) PRIVATE LIMITED</a>
+        <p>CIN U62011TZ2026OPC038913</p>
+      </div>
+      <div>
+        <strong>Registered office</strong>
+        <p>62, Second Floor, Sarojini Street, Ramnagar Coimbatore,<br> Coimbatore South, Coimbatore 641009, Tamil Nadu, India</p>
+      </div>
+      <address>
+        <strong>Queries and grievances</strong>
+        <p>Krishna, Grievance Officer<br><a href="tel:+919629514635">+91 96295 14635</a> · <a href="mailto:contact@blazenlabs.com">contact@blazenlabs.com</a></p>
+      </address>
+    </div>
+    <div class="footer-end">
+      <p><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span>Calculations run in your browser. The host may log visits, including IP addresses.</span></p>
+      <a href="#top">Back to top <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

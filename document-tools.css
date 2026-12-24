@@ -1,0 +1,36 @@
+/* Advanced PDF controls use the same page cards and settings bar as the organiser. */
+#organiser [hidden] { display: none; }
+#organiser .page-title { display: grid; gap: 5px; padding: 0 10px 12px; font-size: 12px; color: var(--muted); }
+#organiser .page-title input { width: 100%; height: 38px; min-width: 0; font-size: 14px; }
+#organiser .page-title input:not(:placeholder-shown) { color: var(--accent); background: var(--tint); border-color: transparent; font-weight: 550; }
+#organiser .page-title input:focus-visible { outline: 2px solid var(--focus); }
+.outline-count, #qr-size { font-size: 13px; color: var(--muted); align-self: center; }
+#settings #preview-output { margin-left: auto; }
+#settings textarea {
+  padding: 10px; width: 100%; resize: vertical; min-height: 66px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--panel); font: 400 15px/1.45 var(--type); color: var(--ink);
+}
+.qr-entry { min-width: 0; flex: 1 1 255px; }
+#qr-image { width: 96px; height: 96px; image-rendering: pixelated; align-self: center; border-radius: 6px; }
+#qr-size:empty { display:none; }
+#result, .form-entry, #total { overflow-wrap: anywhere; }
+[data-tool=fill-pdf-form] #organiser :is(.selection,#undo,#pages,.back-selection) { display: none; }
+#form-fields {
+  display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; width: 100%;
+  padding-bottom: 18px; border-bottom: 1px solid var(--line);
+}
+#organiser .form-entry :is(input,select,textarea) { width: 100%; font-size: 16px; font-weight: 400; }
+#form-fields .textarea { grid-column: 1/-1; }
+#form-fields .checkbox { flex-direction: row-reverse; justify-content: start; align-items: center; gap: 10px; min-height: 44px; }
+#organiser #form-fields input[type=checkbox] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
+#form-fields :disabled { opacity: .75; }
+#form-fields input:focus-visible, #settings textarea:focus-visible { outline: 2px solid var(--focus); }
+@media(max-width: 740px) {
+  #form-fields { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  #organiser .page-title input, #settings textarea { font-size: 16px; }
+  #organiser .settings label { width: 100%; }
+  #organiser .settings button { width: 100%; }
+  #qr-image { width: 116px; height: 116px; margin-inline: auto; }
+  .qr-entry { flex-basis: 100%; }
+  .outline-count { margin-inline: auto; }
+}

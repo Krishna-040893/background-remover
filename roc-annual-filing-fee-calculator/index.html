@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11141b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' blob:; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ROC Late Fee Calculator for AOC-4 and MGT-7 | RemovePaper</title>
+<meta name="description" content="Estimate normal and additional ROC filing fees by nominal share capital, AGM deadline and filing date. Compare standard fees with FY 2025–26 relief.">
+<link rel="canonical" href="https://removepaper.com/roc-annual-filing-fee-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/roc-annual-filing-fee-calculator/">
+<meta property="og:title" content="ROC Late Fee Calculator for AOC-4 and MGT-7 | RemovePaper">
+<meta property="og:description" content="Estimate normal and additional ROC filing fees by nominal share capital, AGM deadline and filing date. Compare standard fees with FY 2025–26 relief.">
+<meta property="og:image" content="https://removepaper.com/assets/share/roc-annual-filing-fee-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ROC annual filing fees on RemovePaper">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://removepaper.com/roc-annual-filing-fee-calculator/#page",
+  "name": "ROC annual filing fees",
+  "url": "https://removepaper.com/roc-annual-filing-fee-calculator/",
+  "description": "Estimate normal and additional ROC filing fees by nominal share capital, AGM deadline and filing date. Compare standard fees with FY 2025–26 relief.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://removepaper.com/#website"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "position": 1,
+        "name": "RemovePaper",
+        "item": "https://removepaper.com/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 2,
+        "name": "All tools",
+        "item": "https://removepaper.com/tools/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 3,
+        "name": "ROC annual filing fees",
+        "item": "https://removepaper.com/roc-annual-filing-fee-calculator/",
+        "@type": "ListItem"
+      }
+    ]
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://removepaper.com/assets/share/roc-annual-filing-fee-calculator.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "@id": "https://removepaper.com/roc-annual-filing-fee-calculator/#tool",
+    "url": "https://removepaper.com/roc-annual-filing-fee-calculator/",
+    "name": "ROC annual filing fees",
+    "description": "Estimate normal and additional ROC filing fees by nominal share capital, AGM deadline and filing date. Compare standard fees with FY 2025–26 relief.",
+    "operatingSystem": "Any",
+    "applicationCategory": "BusinessApplication",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../tools.css">
+<script src="../links.js" defer></script>
+<script src="../studio.js" defer></script>
+<link rel="stylesheet" href="../calculator.css">
+<script src="../sheet-io.js" defer></script>
+<script src="../meetings.js" defer></script>
+</head>
+<body id="top" class="meeting" data-tool="fees">
+<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="topbar" aria-label="Main navigation">
+  <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <a class="all-tools" href="../tools/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+  <div class="shortcuts">
+    <a href="../tools/#organise">PDF tools</a>
+    <a href="../tools/#images">Signatures &amp; stamps</a>
+    <a href="../tools/#accounts">Banking &amp; GST</a>
+    <a href="../tools/#tax">Calculators</a>
+  </div>
+  <div class="utilities">
+    <button class="nav-find" type="button" aria-label="Find a tool" aria-keyshortcuts="/" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><span>Find a tool</span><kbd>/</kbd></button>
+    <button id="theme" type="button" aria-label="Switch colour theme"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+  <div id="tool-panel" hidden>
+    <div class="nav-panel-head">
+      <label class="menu-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input id="menu-query" type="search" aria-label="Filter all tools" placeholder="Search 74 tools" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+      <a class="directory-link" href="../tools/">View directory<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <button type="button" class="panel-close" aria-label="Close tools menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <span class="sr-only" id="menu-status" role="status"></span>
+    <div class="menu-grid">
+    <div class="nav-column">
+      <section class="nav-group" data-group="organise">
+        <h2><button type="button" aria-controls="nav-organise" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11v14H4zM9 21h11V7"/></svg>Organise PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-organise" class="nav-items">
+        <a href="../pdf-bundle-builder/">PDF bundle builder</a>
+        <a href="../merge-pdf/">Merge PDFs</a>
+        <a href="../split-pdf/">Split PDF</a>
+        <a href="../rotate-pdf/">Rotate PDF</a>
+        <a href="../unlock-pdf/">Unlock PDF</a>
+        <a href="../compress-pdf/">Compress PDF</a>
+        <a href="../add-bookmarks-to-pdf/">Add bookmarks to PDF</a>
+        <a href="../reorder-pdf/">Reorder PDF</a>
+        <a href="../extract-pdf-pages/">Extract PDF pages</a>
+        <a href="../delete-pdf-pages/">Delete PDF pages</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="audit">
+        <h2><button type="button" aria-controls="nav-audit" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8l1 1 2-3m2 2h3M8 15l1 1 2-3m2 2h3"/></svg>Audit &amp; receivables<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-audit" class="nav-items">
+        <a href="../audit-sampling/">Audit sampling</a>
+        <a href="../duplicate-invoice-finder/">Duplicate invoice finder</a>
+        <a href="../voucher-sequence-gap-checker/">Voucher sequence gap checker</a>
+        <a href="../receivables-ageing-analysis/">Receivables ageing analysis</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="prepare">
+        <h2><button type="button" aria-controls="nav-prepare" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z"/></svg>Edit PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-prepare" class="nav-items">
+        <a href="../add-page-numbers/">Add page numbers</a>
+        <a href="../watermark-pdf/">Watermark PDF</a>
+        <a href="../add-text-to-pdf/">Add text to PDF</a>
+        <a href="../add-qr-code-to-pdf/">Add QR code to PDF</a>
+        <a href="../overlay-pdf/">Overlay PDF</a>
+        <a href="../resize-pdf/">Resize PDF pages</a>
+        <a href="../crop-pdf/">Crop PDF pages</a>
+        <a href="../redact-pdf/">Redact PDF</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="company">
+        <h2><button type="button" aria-controls="nav-company" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V4h10v17M15 9h4v12M8 8h4M8 12h4M8 16h4"/></svg>Company meetings &amp; filings<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-company" class="nav-items">
+        <a href="../quorum-calculator/">Meeting quorum calculator</a>
+        <a href="../agm-due-date-calculator/">AGM due date calculator</a>
+        <a href="../meeting-notice-calculator/">Meeting notice calculator</a>
+        <a href="../resolution-voting-calculator/">Resolution voting calculator</a>
+        <a href="../roc-annual-filing-due-date-calculator/">ROC annual filing due dates</a>
+        <a href="../roc-annual-filing-fee-calculator/" aria-current="page">ROC annual filing fees</a>
+        <a href="../adt-1-due-date-calculator/">ADT-1 due date calculator</a>
+        <a href="../mgt-14-due-date-calculator/">MGT-14 due date calculator</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="convert">
+        <h2><button type="button" aria-controls="nav-convert" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>Convert files<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-convert" class="nav-items">
+        <a href="../images-to-pdf/">Images to PDF</a>
+        <a href="../pdf-to-images/">PDF to images</a>
+        <a href="../pdf-to-excel/">PDF to Excel</a>
+        <a href="../pdf-ocr/">PDF OCR</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="forms">
+        <h2><button type="button" aria-controls="nav-forms" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Forms &amp; metadata<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-forms" class="nav-items">
+        <a href="../fill-pdf-form/">Fill PDF forms</a>
+        <a href="../flatten-pdf/">Flatten PDF forms</a>
+        <a href="../edit-pdf-metadata/">Edit PDF metadata</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="images">
+        <h2><button type="button" aria-controls="nav-images" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c8-2 10-15 6-15C4 3 3 22 10 18l5-6c-1 7 3 5 7 2"/></svg>Signatures &amp; stamps<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-images" class="nav-items">
+        <a href="../signature-background-remover/">Remove signature background</a>
+        <a href="../signature-resizer/">Signature resizer</a>
+        <a href="../stamp-background-remover/">Remove stamp background</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="accounts">
+        <h2><button type="button" aria-controls="nav-accounts" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18L12 3 3 9M6 12v6m6-6v6m6-6v6M3 21h18"/></svg>Banking &amp; GST<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-accounts" class="nav-items">
+        <a href="../bank-statement-converter/">Bank statement converter</a>
+        <a href="../tally-export/">Tally XML export</a>
+        <a href="../annual-financial-summary/">Annual financial summary</a>
+        <a href="../hsn-sac-search/">HSN &amp; SAC code search</a>
+        <a href="../gstr-1-reconciliation/">GSTR-1 reconciliation</a>
+        <a href="../gstr-2b-reconciliation/">GSTR-2A / 2B reconciliation</a>
+        <a href="../gstr-9-annual-return-helper/">GSTR-9 annual return helper</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="tax">
+        <h2><button type="button" aria-controls="nav-tax" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Tax calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-tax" class="nav-items">
+        <a href="../gst-calculator/">GST calculator</a>
+        <a href="../e-way-bill-validity-calculator/">E-way bill validity calculator</a>
+        <a href="../gst-interest-late-fee-calculator/">GST interest &amp; late fee</a>
+        <a href="../gst-reverse-charge-calculator/">GST reverse charge</a>
+        <a href="../gst-composition-calculator/">GST composition scheme</a>
+        <a href="../gst-tds-calculator/">GST TDS calculator</a>
+        <a href="../gst-tcs-calculator/">GST TCS calculator</a>
+        <a href="../gst-refund-calculator/">GST refund calculator</a>
+        <a href="../gst-place-of-supply/">GST place of supply</a>
+        <a href="../tds-calculator/">TDS calculator</a>
+        <a href="../professional-tax-calculator/">Professional tax calculator</a>
+        <a href="../salary-tds-calculator/">Salary TDS calculator</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="finance">
+        <h2><button type="button" aria-controls="nav-finance" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4m6 4V8m6 8V4"/></svg>Finance calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-finance" class="nav-items">
+        <a href="../emi-calculator/">Loan EMI calculator</a>
+        <a href="../dscr-calculator/">DSCR calculator</a>
+        <a href="../break-even-calculator/">Break-even calculator</a>
+        <a href="../financial-ratios/">Financial ratios</a>
+        <a href="../irr-npv-calculator/">IRR and NPV calculator</a>
+        <a href="../depreciation-calculator/">Depreciation calculator</a>
+        <a href="../cash-flow-statement/">Cash flow statement</a>
+        <a href="../drawing-power-calculator/">Drawing power calculator</a>
+        <a href="../mpbf-calculator/">MPBF calculator</a>
+        <a href="../fund-flow-statement/">Fund flow statement</a>
+        <a href="../cma-report-generator/">CMA report generator</a>
+        <a href="../collateral-coverage-calculator/">Collateral coverage calculator</a>
+        <a href="../interest-during-construction-calculator/">Interest during construction</a>
+        <a href="../project-sensitivity-analysis/">Project sensitivity analysis</a>
+        <a href="../project-viability-scorecard/">Project viability scorecard</a>
+        </div>
+      </section>
+    </div>
+    </div>
+    <p class="menu-empty" hidden>No tools found. Try “merge”, “signature” or “GST”.</p>
+    <div class="nav-panel-foot">
+      <a href="../privacy/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Files stay on your device</a>
+      <span><kbd>Esc</kbd> Close</span>
+      <a class="directory-link" href="../tools/">View all 74 tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</nav>
+</header>
+<main id="main" class="calculator">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">RemovePaper</a><a href="../tools/">All tools</a><span aria-current="page">ROC annual filing fees</span></nav>
+  <header class="calc-intro">
+    <h1>ROC annual filing <span>fees</span></h1>
+    <p>Calculate the normal fee and late fee for one AOC-4, MGT-7 or MGT-7A filing. The earlier of the actual AGM and its deadline starts the fee calculation.</p>
+  </header>
+  <noscript>Enable JavaScript to calculate the result in this tab.</noscript>
+  <div class="calculator-grid">
+    <section class="entry" aria-labelledby="details">
+      <div class="entry-head"><h2 id="details">Filing details</h2><button type="button" class="link" id="example">Reset example</button></div>
+      <form id="inputs" autocomplete="off" novalidate>
+        <label class="field wide"><span>Annual form</span><select id="documentType"><option value="AOC-4">AOC-4 · Financial statements</option><option value="MGT-7">MGT-7 · Annual return</option><option value="MGT-7A">MGT-7A · Abridged annual return</option></select></label>
+        <label class="field wide"><span>Fee basis</span><select id="basis"><option value="fy26">FY 2025–26 · Circular 05/2026</option><option value="standard">Standard rates only · No relief</option></select><small>Choose standard rates for a comparison without waivers.</small></label>
+        <label class="field wide"><span>Nominal share capital</span><select id="band"><option value="none">Company without share capital</option><option value="under1">Below ₹1 lakh</option><option value="1to5">₹1 lakh to below ₹5 lakh</option><option value="5to25" selected>₹5 lakh to below ₹25 lakh</option><option value="25to100">₹25 lakh to below ₹1 crore</option><option value="100plus">₹1 crore or more</option></select><small>Use the authorised capital band applicable to this filing.</small></label>
+        <label class="field wide"><span>Applicable AGM deadline</span><input class="control" id="agmDue" type="date" required min="1901-01-01" max="9998-12-31" value="2026-09-30"><small>Include any extension granted by the Registrar. The fee waiver does not extend the AGM deadline.</small></label>
+        <label class="field wide"><span>Actual AGM date</span><input class="control" id="held" type="date" required min="1901-01-01" max="9998-12-31" value="2026-09-30"><small>Enter the meeting at which the accounts were adopted.</small></label>
+        <label class="field wide"><span>Filing date</span><input class="control" id="filed" type="date" required min="1901-01-01" max="9999-12-31" value="2026-12-16"><small>Enter the planned or actual submission date.</small></label>
+        <p class="wide" id="problem" role="alert" hidden></p>
+      </form>
+      <div class="entry-foot"><a href="#results" class="jump">View result ↓</a><button class="link" type="button" id="clear">Clear values</button></div>
+    </section>
+    <section class="summary" id="results" aria-label="Estimated fee (INR)" tabindex="-1">
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="metric">Estimated fee (INR)</h2>
+        <strong id="value">—</strong>
+        <p id="verdict"></p>
+        <dl id="breakdown"></dl>
+      </div>
+      <p id="explanation"></p>
+      <button class="btn primary" type="button" id="download" disabled>Download fee estimate CSV</button>
+    </section>
+  </div>
+  <p class="calc-note">For ordinary Indian company filings due after 30 June 2018. Excludes OPCs, Producer Companies, missed or adjourned AGMs, penalties, portal oversight days and other relief schemes. Verify the applicable form, AGM deadline and final fee with MCA.</p>
+  <section class="method">
+    <h2>When does the daily fee apply?</h2>
+    <div>
+      <p>For a 30 September 2026 AGM, AOC-4 is due on 30 October. With ₹10 lakh nominal capital, the normal fee is ₹400. Filing on 16 December is 47 days past due. The standard estimate is ₹5,100, or ₹400 with the FY 2025–26 waiver.</p>
+      <p>For FY 2025–26, Circular 05/2026 waives additional fees through 31 December 2026 for AOC-4 and 31 January 2027 for MGT-7 and MGT-7A. The AGM deadline stays unchanged.</p>
+      <p>After the applicable window, count all days from the original deadline. In this example, filing AOC-4 on 1 January 2027 gives 63 days of delay and a ₹6,700 total.</p>
+      <p class="references">See the MCA filing rules for <a href="https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_AOC-4.pdf#page=22" target="_blank" rel="noopener noreferrer">AOC-4</a>, <a href="https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_MGT-7.pdf#page=21" target="_blank" rel="noopener noreferrer">MGT-7</a> and <a href="https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_MGT-7A.pdf#page=20" target="_blank" rel="noopener noreferrer">MGT-7A</a>, the <a href="https://www.mca.gov.in/content/dam/mca/mca-forms-instruction-kit/Instruction%20Kit_AOC-4.pdf#page=24" target="_blank" rel="noopener noreferrer">normal and additional fee tables</a> and <a href="https://www.mca.gov.in/bin/dms/getdocument?mds=41zm4eswO3dQoa4liLFfOw%3D%3D&amp;type=open" target="_blank" rel="noopener noreferrer">MCA General Circular 05/2026</a>. Reviewed 16 December 2026.</p>
+    </div>
+  </section>
+  <section class="answers">
+    <h2>Annual filing fee questions</h2>
+    <details><summary>Why can the fee date differ from the annual filing date?</summary><p>The <a href="../roc-annual-filing-due-date-calculator/">annual filing dates calculator</a> assumes an on-time meeting. If the AGM was late, this estimator counts from the applicable AGM deadline. Include an approved extension when entering that deadline.</p></details>
+    <details><summary>Where can I find my AGM deadline?</summary><p>Check the <a href="../agm-due-date-calculator/">AGM deadline calculator</a> for a 31 March year-end. A first AGM or the gap since the previous AGM can change the date. Enter any later deadline approved by the Registrar. Verify both dates for the same financial year.</p></details>
+    <details><summary>What if the normal filing deadline is later than the waiver cutoff?</summary><p>Use the ordinary deadline. For example, a first AGM held on 15 December 2026 before a 31 December deadline gives 14 January 2027 for AOC-4. The December waiver cutoff does not bring that date forward.</p></details>
+    <details><summary>How much is the normal ROC filing fee?</summary><p>The fee per form is ₹200 without share capital or below ₹1 lakh, ₹300 from ₹1 lakh, ₹400 from ₹5 lakh, ₹500 from ₹25 lakh and ₹600 from ₹1 crore. Each threshold starts a new band.</p></details>
+    <details><summary>How do I estimate both annual filings?</summary><p>Check the <a href="../roc-annual-filing-due-date-calculator/">two filing deadlines</a>. Select the applicable form, enter its submission date and save the CSV. Repeat for the other filing. Each has its own fee and delay count.</p></details>
+    <details><summary>Why can the delay be positive when the additional fee is zero?</summary><p>A waiver can remove the daily charge for a filing after the ordinary deadline. The normal fee remains payable. Standard rates mode shows the charge before relief.</p></details>
+    <details><summary>Which financial statements does the estimate cover?</summary><p>Select AOC-4 for the standard form. The circular also covers specified CFS, XBRL and NBFC forms. Check those variants separately.</p></details>
+    <details><summary>Can I use this after a late AGM?</summary><p>Yes, if the accounts were adopted at that meeting. For example, if the AGM was due on 30 September 2026 and held on 15 November, the AOC-4 fee calculation still uses 30 October as the filing deadline. At ₹10 lakh nominal capital, filing on 1 January 2027 gives 63 chargeable days and ₹6,700 in total.</p></details>
+  </section>
+  <nav class="related" aria-label="Related tools"><a href="../tools/">All tools</a>
+    <a href="../roc-annual-filing-due-date-calculator/">ROC annual filing due dates</a>
+    <a href="../adt-1-due-date-calculator/">ADT-1 due date calculator</a>
+    <a href="../mgt-14-due-date-calculator/">MGT-14 due date calculator</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <div class="footer-brand">
+        <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+        <p>Free tools for everyday office work. No account or uploads needed.</p>
+        <a class="browse-link" href="../tools/">Explore all 74 tools <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div>
+        <h2>Documents</h2>
+        <a href="../tools/#organise">Organise PDFs</a>
+        <a href="../tools/#prepare">Edit PDFs</a>
+        <a href="../tools/#convert">Convert files</a>
+        <a href="../tools/#forms">Forms &amp; metadata</a>
+      </div>
+      <div>
+        <h2>Office tools</h2>
+        <a href="../tools/#images">Signatures &amp; stamps</a>
+        <a href="../tools/#accounts">Banking &amp; GST</a>
+        <a href="../tools/#audit">Audit &amp; receivables</a>
+        <a href="../tools/#company">Company meetings &amp; filings</a>
+        <a href="../tools/#tax">Tax calculators</a>
+        <a href="../tools/#finance">Finance calculators</a>
+      </div>
+      <div>
+        <h2>Help &amp; policies</h2>
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+        <a href="../privacy/#contact">Contact or report misuse</a>
+        <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a>
+      </div>
+    </div>
+    <div class="company-details">
+      <div>
+        <a href="https://www.blazenlabs.com/">BLAZEN LABS (OPC) PRIVATE LIMITED</a>
+        <p>CIN U62011TZ2026OPC038913</p>
+      </div>
+      <div>
+        <strong>Registered office</strong>
+        <p>62, Second Floor, Sarojini Street, Ramnagar Coimbatore,<br> Coimbatore South, Coimbatore 641009, Tamil Nadu, India</p>
+      </div>
+      <address>
+        <strong>Queries and grievances</strong>
+        <p>Krishna, Grievance Officer<br><a href="tel:+919629514635">+91 96295 14635</a> · <a href="mailto:contact@blazenlabs.com">contact@blazenlabs.com</a></p>
+      </address>
+    </div>
+    <div class="footer-end">
+      <p><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span>Calculations run in your browser. The host may log visits, including IP addresses.</span></p>
+      <a href="#top">Back to top <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

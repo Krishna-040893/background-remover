@@ -146,8 +146,11 @@
 
   function addNote(item, text) {
     item.notes.push(text);
-    item.note.textContent = item.notes.join(' ');
-    item.note.hidden = false;
+    showNotes(item);
+  }
+  function showNotes(item) {
+    item.note.textContent = [...item.notes, item.cleanupNote].filter(Boolean).join(' ');
+    item.note.hidden = !item.note.textContent;
   }
 
   function removeItem(item, focusNext) {
@@ -174,6 +177,7 @@
 
   function updateStatus(processingIndex) {
     const ready = items.filter((i) => i.ready && !i.empty).length;
+    const faint = items.filter(i => i.ready && i.faint).length;
     const empty = items.filter((i) => i.ready && i.empty).length;
     const failed = items.filter((i) => i.failed).length;
     if (processingIndex) {
@@ -181,7 +185,8 @@
       return;
     }
     const parts = [];
-    if (ready) parts.push(`${ready} image${ready === 1 ? '' : 's'} ready`);
+    if (ready > faint) parts.push(`${ready-faint} image${ready-faint === 1 ? '' : 's'} ready`);
+    if (faint) parts.push(`${faint} with very faint ink`);
     if (empty) parts.push(items.length === 1 ? 'No matching ink' : `${empty} with no matching ink`);
     if (failed) parts.push(`${failed} couldn't be opened`);
     const message = parts.length ? parts.join(', ') + '.' : '';
@@ -234,10 +239,7 @@
       item.canvas.width = pw; item.canvas.height = ph;
       item.out = new ImageData(pw, ph);
       item.ctx = item.canvas.getContext('2d');
-      const kept = render(item);
-      if (!stamps && !item.analysis.cutout && kept < pw * ph * 0.0005) {
-        addNote(item, 'Almost everything was removed. Try a lower cleanup strength, or set Paper colour to Pure white.');
-      }
+      render(item);
       item.ready = true;
       item.busy.hidden = true;
       item.compareBtn.disabled = false;
@@ -249,13 +251,64 @@
     }
   }
 
+  // A one-pixel stroke can disappear when the preview is scaled before cleanup.
+  // Only on an empty reduced preview, clean strips at the actual export size first.
+  function recoverFineInk(item, opts) {
+    const [w,h] = fitOutput(item.w, item.h, MAX_OUTPUT_PIXELS);
+    const {width,height} = item.out;
+    if (w <= width && h <= height) return 0;
+    const strip = document.createElement('canvas');
+    strip.width = w;
+    strip.height = Math.min(h, Math.max(1, Math.floor(1000000 / w)));
+    let kept = 0, faint = true;
+    try {
+      const ctx = strip.getContext('2d', {willReadFrequently:true});
+      for (let y=0; y<h; y+=strip.height) {
+        const rows = Math.min(h-y,strip.height);
+        ctx.clearRect(0,0,w,rows);
+        ctx.drawImage(item.img,0,-y,w,h);
+        const data = ctx.getImageData(0,0,w,rows);
+        const stats = {};
+        const count = removePaper(data.data,data.data,opts,stats);
+        if (!count) continue;
+        kept += count;
+        faint = faint && stats.faint;
+        ctx.putImageData(data,0,0);
+        item.ctx.imageSmoothingQuality = 'high';
+        item.ctx.drawImage(strip,0,0,w,rows,0,y*height/h,width,rows*height/h);
+      }
+      item.faint = !!kept && faint;
+      return kept;
+    } catch {
+      item.ctx.putImageData(item.out,0,0);
+      return 0;
+    } finally {
+      strip.width = strip.height = 0;
+    }
+  }
+
   function render(item) {
     if (!item.preview || item.removed) return 0;
     const opts = optsFor(item);
-    const kept = removePaper(item.preview.data, item.out.data, opts);
+    let kept = removePaper(item.preview.data, item.out.data, opts, item);
     if (stamps) stamps.render(item, opts, kept);
-    else item.ctx.putImageData(item.out, 0, 0);
-    return kept;
+    else {
+      item.err.textContent = '';
+      item.ctx.putImageData(item.out, 0, 0);
+      const fineInk = !kept && recoverFineInk(item, opts);
+      if (fineInk) kept = fineInk;
+      item.empty = !kept;
+      item.downloadBtn.disabled = item.empty || !!item.exporting;
+      item.card.querySelector('.act-resize').disabled = item.empty;
+      item.cleanupNote = item.empty
+        ? (opts.keep ? 'This image is fully transparent.' : 'No ink remains. Lower the cleanup strength or try Pure white paper.')
+        : item.faint ? (opts.keep ? 'The original ink is very faint. Check it before saving.'
+          : 'The ink is very faint. Lower the cleanup strength before saving for a darker result.')
+        : fineInk ? 'Fine strokes were found at export size. Check the downloaded image at full size.'
+        : !opts.keep && kept < item.out.width * item.out.height * 0.0005
+          ? 'Almost everything was removed. Try a lower cleanup strength or Pure white paper.' : '';
+      showNotes(item);
+    }
   }
 
   // Redraw previews one card at a time so the page stays responsive. A newer
@@ -269,7 +322,7 @@
         if (gen !== renderGen) return;
         if (it.ready) { render(it); await yieldToBrowser(); }
       }
-      if (stamps && !running && gen === renderGen) updateStatus();
+      if (!running && gen === renderGen) updateStatus();
     })();
   }
 
@@ -281,7 +334,7 @@
 
   function requestDownload(item) {
     if (!item.ready || item.removed) return;
-    const snapshot = { ...settings };
+    const snapshot = { ...settings, generation: renderGen };
     const btn = item.downloadBtn;
     item.exporting = true;
     btn.disabled = true;
@@ -302,8 +355,11 @@
       if (!ctx) return null;
       ctx.drawImage(item.img, 0, 0, ow, oh);
       const data = ctx.getImageData(0, 0, ow, oh);
-      const kept = removePaper(data.data, data.data, opts);
-      if (stamps && !kept) return 'No stamp ink found. Try All ink or reduce paper cleanup.';
+      const stats = {};
+      const kept = removePaper(data.data, data.data, opts, stats);
+      if (!kept) return stamps ? 'No stamp ink found. Try All ink or reduce paper cleanup.'
+        : 'No ink remains in this export. Lower the cleanup strength or choose another image.';
+      if (!stamps && stats.faint && !item.faint) return 'The full-size ink is very faint. Lower the cleanup strength before saving.';
       if (stamps) stamps.paint(ctx, data, opts.trim);
       else ctx.putImageData(data, 0, 0);
       return await new Promise((r) => c.toBlob(r, 'image/png'));
@@ -329,7 +385,7 @@
     }
     if (item.removed) return;
     if (typeof blob === 'string') {
-      item.err.textContent = blob;
+      if (snapshot.generation === renderGen) item.err.textContent = blob;
       return;
     }
     if (!blob) {
