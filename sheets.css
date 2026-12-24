@@ -1,0 +1,118 @@
+/* Spreadsheet import, mapping and report review */
+.records [hidden] { display: none; }
+.record-intro { padding: clamp(36px,5vw,70px) 0 32px; }
+.record-intro h1 { font-size: clamp(32px,5.3vw,68px); letter-spacing: -.04em; text-wrap: balance; }
+.record-intro h1 span { color: var(--accent); }
+.record-intro p { margin: 16px 0 0; max-width: 72ch; font-size: clamp(16px,1.45vw,19px); color: var(--muted); }
+.file-actions, .run, .report-head, .review-controls, .paging, .type-picker {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+}
+.file-actions { border-top: 1px solid var(--line); padding: 14px 0; color: var(--muted); font-size: 14px; }
+.file-actions span, .report-head h2 { margin-right: auto; }
+.records .demo { min-height: 42px; color: var(--accent); padding-right: 4px; }
+.records .primary { font-size: 15px; min-height: 46px; padding: 10px 20px; }
+/* Keep the hit area stationary when the pointer is on its lower edge. */
+.records .primary:hover { transform: none; }
+.type-picker { margin: 0 0 20px; }
+.source-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: start; }
+.source-grid:has(> :only-child) { grid-template-columns: minmax(0,1fr); }
+.records .run label { min-width: 0; }
+#xml-actions { padding: 14px 18px; border-radius: 14px; background: var(--tint); }
+#xml-actions .combine { margin: 0; flex: 1 1 320px; }
+#xml-actions input { width: 18px; }
+#totals { overflow-wrap: anywhere; }
+#row-decisions { min-width: 0; margin: 20px 0; padding: 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--tint); }
+#row-decisions legend { font-weight: 600; padding: 0 6px; }
+#row-decisions p { margin: 0; font-size: 14px; }
+#row-decisions label { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+#row-decisions label > span { flex: 1 1 300px; min-width: 0; overflow-wrap: anywhere; }
+#row-decisions select { flex: 0 1 232px; }
+#row-decisions .split-row { margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.source-panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.drop { background: var(--tint); padding: clamp(20px,2.4vw,36px); display: flex; gap: 14px 18px; flex-wrap: wrap; align-items: center; min-height: 166px; }
+.drop.active { box-shadow: inset 0 0 0 3px var(--accent); }
+.slot-icon { display: grid; place-items: center; width: 50px; height: 50px; background: var(--panel); color: var(--accent); border-radius: 12px; }
+.source-title { flex: 1 0 174px; min-width: 0; overflow-wrap: anywhere; }
+.source-title h2 { font-size: clamp(20px,2vw,26px); }
+.source-title p { color: var(--muted); margin: 6px 0 0; font-size: 14px; }
+.records details { padding: 0 clamp(16px,2vw,26px); }
+.records details[open] { padding-bottom: 20px; }
+.records summary { padding: 18px 0; color: var(--accent); cursor: pointer; font-weight: 600; }
+.records summary::after { content:'＋'; float: right; }
+.records details[open] summary::after { content:'−'; }
+.records .setup, .mapping { display: grid; gap: 14px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.records .setup { grid-template-columns: minmax(0,1.3fr) minmax(95px,.7fr) minmax(130px,1fr); }
+.records label { font-size: 14px; font-weight: 550; min-width: 0; }
+.records label > span { display: block; margin-bottom: 5px; }
+.records input:not([type=checkbox]), .records select {
+  display: block; max-width: 100%; background: var(--bg); color: var(--ink); font: 400 15px var(--type);
+  padding: 8px 10px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; text-overflow: ellipsis;
+}
+.records .setup :is(select,input), .mapping select { width: 100%; }
+.records small { display: block; margin: 4px 0 0; color: var(--muted); overflow-wrap: anywhere; font-weight: 400; font-size: 12px; }
+.records .use-note { margin-top: 16px; }
+.records .sheet-notice:empty { display: none; }
+.records details .use-note { padding-block: 14px; margin-bottom: 14px; border-top: 1px solid var(--line); }
+.combine { display: flex; align-items: center; gap: 8px; margin-top: 18px; cursor: pointer; }
+.combine input { margin: 0; width: 18px; height: 18px; flex: none; }
+.run { margin: 22px 0 12px; align-items: flex-end; justify-content: space-between; }
+.run label :is(input:not([type=checkbox]),select) { width: 100%; margin-top: 5px; }
+#message { margin: 12px 0; color: var(--accent); overflow-wrap: anywhere; }
+#message:empty { display: none; }
+.records .error, #message.error { color: var(--err); }
+#results { margin-top: 42px; scroll-margin-top: 24px; }
+#report-heading { font-size: clamp(25px,3.2vw,38px); }
+#report-heading:focus { outline: none; }
+#metrics { margin: 24px 0 12px; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border: 1px solid var(--line); background: var(--line); gap: 1px; border-radius: 16px; overflow: hidden; }
+#metrics div { padding: clamp(15px,2vw,24px); background: var(--panel); overflow-wrap: anywhere; }
+#metrics dt { color: var(--muted); font-size: 14px; }
+#metrics dd { color: var(--accent); margin: 6px 0 0; font-weight: 650; font-size: clamp(20px,2vw,28px); letter-spacing: -.04em; }
+#totals, #count, .paging { font-size: 14px; color: var(--muted); }
+#report-details { background: var(--panel); border-radius: 12px; border: 1px solid var(--line); }
+.audit-table { max-height: 340px; overflow: auto; }
+.audit-table + .audit-table { margin-top: 22px; }
+.audit-table table { border-spacing: 0; font-size: 14px; width: 100%; }
+.audit-table :is(th,td) { padding: 8px 12px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.audit-table th { background: var(--tint); }
+.audit-table tr > :first-child { text-align: left; }
+.review-controls { margin: 22px 0 12px; }
+#count { margin-left: auto; }
+.sheet-wrap { max-height: 550px; overflow: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.sheet-wrap table { width: 100%; background: var(--panel); font-size: 14px; border-spacing: 0; }
+.sheet-wrap :is(th,td) { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); max-width: 340px; white-space: nowrap; }
+.sheet-wrap th { font-weight: 550; background: var(--tint); top: 0; position: sticky; }
+.sheet-wrap td:not(.number) { white-space: normal; min-width: 120px; overflow-wrap: anywhere; }
+.records .sheet-wrap td:nth-child(4) { min-width: 210px; }
+body:not([data-tool=bank],[data-tool=tally],[data-tool=annual]) .sheet-wrap td:nth-child(2) { min-width: 170px; }
+[data-tool=tally] .sheet-wrap td:is(:nth-child(2),:nth-child(4),:nth-child(8)) { min-width: 80px; }
+[data-tool=annual] .audit-table :is(th,td) { padding-inline: 8px; }
+.records summary { list-style: none; }
+.records summary::-webkit-details-marker { display: none; }
+.sheet-wrap .number { text-align: right; font-variant-numeric: tabular-nums; }
+.sheet-wrap .ok { color: var(--accent); }
+.sheet-wrap .attention { color: var(--err); }
+.sheet-wrap tr:hover { background: var(--bg); }
+.paging { justify-content: flex-end; margin-top: 12px; }
+.record-guide { display: grid; grid-template-columns: 1fr 1.65fr; gap: 32px; margin-top: var(--space); padding-top: 44px; border-top: 1px solid var(--line); }
+.record-guide h2 { font-size: clamp(26px,3.2vw,40px); text-wrap: balance; }
+.record-guide p { margin: 0 0 16px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+@media(min-width: 980px) {
+  .source-panel:only-child .mapping { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media(max-width: 930px) {
+  .source-grid, .record-guide { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  #metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 610px) {
+  #row-decisions select { flex-basis: 100%; }
+  .drop { min-height: auto; gap: 16px 10px; }
+  .slot-icon { width: 42px; height: 42px; }
+  .records .setup { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .setup label:first-child, .mapping label { grid-column: 1/-1; }
+  .report-head h2 { width: 100%; margin-bottom: 8px; }
+  .run label, .records .primary, #download-csv, .review-controls :is(input,select) { width: 100%; }
+  .records input:not([type=checkbox]), .records select { font-size: 16px; }
+  .review-controls { gap: 8px; }
+  .records .btn-quiet { min-height: 42px; }
+  .record-guide { margin-top: 36px; padding-top: 25px; }
+}

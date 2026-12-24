@@ -1,0 +1,5 @@
+tests/
+scripts/
+README.md
+**/__pycache__/
+**/*.pyc

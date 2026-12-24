@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafaf8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11141b">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self' blob:; img-src 'self' blob:; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CMA Report Generator for Bank Loans in Excel | RemovePaper</title>
+<meta name="description" content="Prepare three years of CMA data. Check balance sheets, Form V MPBF, fund flow and ratios, then download a draft Excel report with Forms I to VI.">
+<link rel="canonical" href="https://removepaper.com/cma-report-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RemovePaper">
+<meta property="og:url" content="https://removepaper.com/cma-report-generator/">
+<meta property="og:title" content="CMA Report Generator for Bank Loans in Excel | RemovePaper">
+<meta property="og:description" content="Prepare three years of CMA data. Check balance sheets, Form V MPBF, fund flow and ratios, then download a draft Excel report with Forms I to VI.">
+<meta property="og:image" content="https://removepaper.com/assets/share/cma-report-generator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CMA report generator on RemovePaper">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://removepaper.com/cma-report-generator/#page",
+  "name": "CMA report generator",
+  "url": "https://removepaper.com/cma-report-generator/",
+  "description": "Prepare three years of CMA data. Check balance sheets, Form V MPBF, fund flow and ratios, then download a draft Excel report with Forms I to VI.",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://removepaper.com/#website"
+  },
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "position": 1,
+        "name": "RemovePaper",
+        "item": "https://removepaper.com/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 2,
+        "name": "All tools",
+        "item": "https://removepaper.com/tools/",
+        "@type": "ListItem"
+      },
+      {
+        "position": 3,
+        "name": "CMA report generator",
+        "item": "https://removepaper.com/cma-report-generator/",
+        "@type": "ListItem"
+      }
+    ]
+  },
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://removepaper.com/assets/share/cma-report-generator.png",
+    "width": 1200,
+    "height": 630
+  },
+  "mainEntity": {
+    "@type": "WebApplication",
+    "@id": "https://removepaper.com/cma-report-generator/#tool",
+    "url": "https://removepaper.com/cma-report-generator/",
+    "name": "CMA report generator",
+    "description": "Prepare three years of CMA data. Check balance sheets, Form V MPBF, fund flow and ratios, then download a draft Excel report with Forms I to VI.",
+    "operatingSystem": "Any",
+    "applicationCategory": "BusinessApplication",
+    "isAccessibleForFree": true,
+    "browserRequirements": "Requires JavaScript"
+  }
+}
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../foundation.css">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../studio.css">
+<link rel="stylesheet" href="../navigation.css">
+<link rel="stylesheet" href="../tools.css">
+<script src="../links.js" defer></script>
+<script src="../studio.js" defer></script>
+<link rel="stylesheet" href="../calculator.css">
+<script src="../calculations.js" defer></script>
+<script src="../assets/sheets/xlsx.full.min.js" defer></script>
+<script src="../sheet-io.js" defer></script>
+<script src="../working-capital.js" defer></script>
+<script src="../calculator.js" defer></script>
+</head>
+<body id="top" data-tool="cma">
+<header class="site-header">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="topbar" aria-label="Main navigation">
+  <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+  <a class="all-tools" href="../tools/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
+  <div class="shortcuts">
+    <a href="../tools/#organise">PDF tools</a>
+    <a href="../tools/#images">Signatures &amp; stamps</a>
+    <a href="../tools/#accounts">Banking &amp; GST</a>
+    <a href="../tools/#tax">Calculators</a>
+  </div>
+  <div class="utilities">
+    <button class="nav-find" type="button" aria-label="Find a tool" aria-keyshortcuts="/" hidden><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><span>Find a tool</span><kbd>/</kbd></button>
+    <button id="theme" type="button" aria-label="Switch colour theme"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+  </div>
+  <div id="tool-panel" hidden>
+    <div class="nav-panel-head">
+      <label class="menu-search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6"/></svg><input id="menu-query" type="search" aria-label="Filter all tools" placeholder="Search 74 tools" autocomplete="off" spellcheck="false" enterkeyhint="go"></label>
+      <a class="directory-link" href="../tools/">View directory<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      <button type="button" class="panel-close" aria-label="Close tools menu"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    </div>
+    <span class="sr-only" id="menu-status" role="status"></span>
+    <div class="menu-grid">
+    <div class="nav-column">
+      <section class="nav-group" data-group="organise">
+        <h2><button type="button" aria-controls="nav-organise" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h11v14H4zM9 21h11V7"/></svg>Organise PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-organise" class="nav-items">
+        <a href="../pdf-bundle-builder/">PDF bundle builder</a>
+        <a href="../merge-pdf/">Merge PDFs</a>
+        <a href="../split-pdf/">Split PDF</a>
+        <a href="../rotate-pdf/">Rotate PDF</a>
+        <a href="../unlock-pdf/">Unlock PDF</a>
+        <a href="../compress-pdf/">Compress PDF</a>
+        <a href="../add-bookmarks-to-pdf/">Add bookmarks to PDF</a>
+        <a href="../reorder-pdf/">Reorder PDF</a>
+        <a href="../extract-pdf-pages/">Extract PDF pages</a>
+        <a href="../delete-pdf-pages/">Delete PDF pages</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="audit">
+        <h2><button type="button" aria-controls="nav-audit" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zM8 8l1 1 2-3m2 2h3M8 15l1 1 2-3m2 2h3"/></svg>Audit &amp; receivables<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-audit" class="nav-items">
+        <a href="../audit-sampling/">Audit sampling</a>
+        <a href="../duplicate-invoice-finder/">Duplicate invoice finder</a>
+        <a href="../voucher-sequence-gap-checker/">Voucher sequence gap checker</a>
+        <a href="../receivables-ageing-analysis/">Receivables ageing analysis</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="prepare">
+        <h2><button type="button" aria-controls="nav-prepare" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l5 5M4 20l5-1L21 7l-5-5L4 14z"/></svg>Edit PDFs<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-prepare" class="nav-items">
+        <a href="../add-page-numbers/">Add page numbers</a>
+        <a href="../watermark-pdf/">Watermark PDF</a>
+        <a href="../add-text-to-pdf/">Add text to PDF</a>
+        <a href="../add-qr-code-to-pdf/">Add QR code to PDF</a>
+        <a href="../overlay-pdf/">Overlay PDF</a>
+        <a href="../resize-pdf/">Resize PDF pages</a>
+        <a href="../crop-pdf/">Crop PDF pages</a>
+        <a href="../redact-pdf/">Redact PDF</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="company">
+        <h2><button type="button" aria-controls="nav-company" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V4h10v17M15 9h4v12M8 8h4M8 12h4M8 16h4"/></svg>Company meetings &amp; filings<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-company" class="nav-items">
+        <a href="../quorum-calculator/">Meeting quorum calculator</a>
+        <a href="../agm-due-date-calculator/">AGM due date calculator</a>
+        <a href="../meeting-notice-calculator/">Meeting notice calculator</a>
+        <a href="../resolution-voting-calculator/">Resolution voting calculator</a>
+        <a href="../roc-annual-filing-due-date-calculator/">ROC annual filing due dates</a>
+        <a href="../roc-annual-filing-fee-calculator/">ROC annual filing fees</a>
+        <a href="../adt-1-due-date-calculator/">ADT-1 due date calculator</a>
+        <a href="../mgt-14-due-date-calculator/">MGT-14 due date calculator</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="convert">
+        <h2><button type="button" aria-controls="nav-convert" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18l-4-4M21 17H3l4 4"/></svg>Convert files<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-convert" class="nav-items">
+        <a href="../images-to-pdf/">Images to PDF</a>
+        <a href="../pdf-to-images/">PDF to images</a>
+        <a href="../pdf-to-excel/">PDF to Excel</a>
+        <a href="../pdf-ocr/">PDF OCR</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="forms">
+        <h2><button type="button" aria-controls="nav-forms" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></svg>Forms &amp; metadata<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-forms" class="nav-items">
+        <a href="../fill-pdf-form/">Fill PDF forms</a>
+        <a href="../flatten-pdf/">Flatten PDF forms</a>
+        <a href="../edit-pdf-metadata/">Edit PDF metadata</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="images">
+        <h2><button type="button" aria-controls="nav-images" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c8-2 10-15 6-15C4 3 3 22 10 18l5-6c-1 7 3 5 7 2"/></svg>Signatures &amp; stamps<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-images" class="nav-items">
+        <a href="../signature-background-remover/">Remove signature background</a>
+        <a href="../signature-resizer/">Signature resizer</a>
+        <a href="../stamp-background-remover/">Remove stamp background</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="accounts">
+        <h2><button type="button" aria-controls="nav-accounts" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18L12 3 3 9M6 12v6m6-6v6m6-6v6M3 21h18"/></svg>Banking &amp; GST<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-accounts" class="nav-items">
+        <a href="../bank-statement-converter/">Bank statement converter</a>
+        <a href="../tally-export/">Tally XML export</a>
+        <a href="../annual-financial-summary/">Annual financial summary</a>
+        <a href="../hsn-sac-search/">HSN &amp; SAC code search</a>
+        <a href="../gstr-1-reconciliation/">GSTR-1 reconciliation</a>
+        <a href="../gstr-2b-reconciliation/">GSTR-2A / 2B reconciliation</a>
+        <a href="../gstr-9-annual-return-helper/">GSTR-9 annual return helper</a>
+        </div>
+      </section>
+    </div>
+    <div class="nav-column">
+      <section class="nav-group" data-group="tax">
+        <h2><button type="button" aria-controls="nav-tax" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M5 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0M15 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg>Tax calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-tax" class="nav-items">
+        <a href="../gst-calculator/">GST calculator</a>
+        <a href="../e-way-bill-validity-calculator/">E-way bill validity calculator</a>
+        <a href="../gst-interest-late-fee-calculator/">GST interest &amp; late fee</a>
+        <a href="../gst-reverse-charge-calculator/">GST reverse charge</a>
+        <a href="../gst-composition-calculator/">GST composition scheme</a>
+        <a href="../gst-tds-calculator/">GST TDS calculator</a>
+        <a href="../gst-tcs-calculator/">GST TCS calculator</a>
+        <a href="../gst-refund-calculator/">GST refund calculator</a>
+        <a href="../gst-place-of-supply/">GST place of supply</a>
+        <a href="../tds-calculator/">TDS calculator</a>
+        <a href="../professional-tax-calculator/">Professional tax calculator</a>
+        <a href="../salary-tds-calculator/">Salary TDS calculator</a>
+        </div>
+      </section>
+      <section class="nav-group" data-group="finance">
+        <h2><button type="button" aria-controls="nav-finance" aria-expanded="true"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4m6 4V8m6 8V4"/></svg>Finance calculators<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></h2>
+        <div id="nav-finance" class="nav-items">
+        <a href="../emi-calculator/">Loan EMI calculator</a>
+        <a href="../dscr-calculator/">DSCR calculator</a>
+        <a href="../break-even-calculator/">Break-even calculator</a>
+        <a href="../financial-ratios/">Financial ratios</a>
+        <a href="../irr-npv-calculator/">IRR and NPV calculator</a>
+        <a href="../depreciation-calculator/">Depreciation calculator</a>
+        <a href="../cash-flow-statement/">Cash flow statement</a>
+        <a href="../drawing-power-calculator/">Drawing power calculator</a>
+        <a href="../mpbf-calculator/">MPBF calculator</a>
+        <a href="../fund-flow-statement/">Fund flow statement</a>
+        <a href="../cma-report-generator/" aria-current="page">CMA report generator</a>
+        <a href="../collateral-coverage-calculator/">Collateral coverage calculator</a>
+        <a href="../interest-during-construction-calculator/">Interest during construction</a>
+        <a href="../project-sensitivity-analysis/">Project sensitivity analysis</a>
+        <a href="../project-viability-scorecard/">Project viability scorecard</a>
+        </div>
+      </section>
+    </div>
+    </div>
+    <p class="menu-empty" hidden>No tools found. Try “merge”, “signature” or “GST”.</p>
+    <div class="nav-panel-foot">
+      <a href="../privacy/"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Files stay on your device</a>
+      <span><kbd>Esc</kbd> Close</span>
+      <a class="directory-link" href="../tools/">View all 74 tools<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</nav>
+</header>
+<main id="main" class="calculator">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">RemovePaper</a><a href="../tools/">All tools</a><span aria-current="page">CMA report generator</span></nav>
+  <header class="calc-intro">
+    <h1>CMA report <span>generator</span></h1>
+    <p>Turn one year of actual accounts, one estimate and one projection into a Credit Monitoring Arrangement (CMA) report. Check the proposed bank limit against Form V and download a draft Excel workbook with Forms I to VI.</p>
+  </header>
+  <noscript>Enable JavaScript to calculate in this tab.</noscript>
+  <div class="calculator-grid">
+    <section class="entry" aria-labelledby="details">
+      <div class="entry-head"><h2 id="details">Borrower and periods</h2><button type="button" class="link" id="example">Reset example</button></div>
+      <a class="jump" href="#results">View results ↓</a>
+      <form id="inputs" autocomplete="off" novalidate>
+        <label class="field wide"><span>Borrower</span><input class="control rate" id="borrower" name="borrower" maxlength="80" value="Example Industries"></label>
+        <label class="field"><span>Actual year ending in March</span><input class="control rate" inputmode="numeric" id="year" name="year" value="2026" spellcheck="false"></label>
+        <p class="cma-periods" id="periods"></p>
+        <fieldset class="wide dp-fields">
+          <legend>I · Bank facilities</legend>
+          <small>Enter rupees and use zero for unused lines. Enter the full proposed limit. Compare existing limits and outstanding balances with the year-end figures only if their dates agree.</small>
+          <div class="cma-row"><strong>Working capital</strong>
+            <label class="field"><span>Existing limit</span><span class="control"><input id="cc0" name="cc0" inputmode="decimal" maxlength="22" value="1200000" aria-label="Working capital · Existing limit" spellcheck="false"></span></label>
+            <label class="field"><span>Outstanding</span><span class="control"><input id="cc1" name="cc1" inputmode="decimal" maxlength="22" value="1000000" aria-label="Working capital · Outstanding" spellcheck="false"></span></label>
+            <label class="field"><span>Proposed</span><span class="control"><input id="cc2" name="cc2" inputmode="decimal" maxlength="22" value="1600000" aria-label="Working capital · Proposed" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Term loans</strong>
+            <label class="field"><span>Existing limit</span><span class="control"><input id="term0" name="term0" inputmode="decimal" maxlength="22" value="1200000" aria-label="Term loans · Existing limit" spellcheck="false"></span></label>
+            <label class="field"><span>Outstanding</span><span class="control"><input id="term1" name="term1" inputmode="decimal" maxlength="22" value="1000000" aria-label="Term loans · Outstanding" spellcheck="false"></span></label>
+            <label class="field"><span>Proposed</span><span class="control"><input id="term2" name="term2" inputmode="decimal" maxlength="22" value="1200000" aria-label="Term loans · Proposed" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Guarantees and letters of credit</strong>
+            <label class="field"><span>Existing limit</span><span class="control"><input id="nonFund0" name="nonFund0" inputmode="decimal" maxlength="22" value="300000" aria-label="Guarantees and letters of credit · Existing limit" spellcheck="false"></span></label>
+            <label class="field"><span>Outstanding</span><span class="control"><input id="nonFund1" name="nonFund1" inputmode="decimal" maxlength="22" value="150000" aria-label="Guarantees and letters of credit · Outstanding" spellcheck="false"></span></label>
+            <label class="field"><span>Proposed</span><span class="control"><input id="nonFund2" name="nonFund2" inputmode="decimal" maxlength="22" value="350000" aria-label="Guarantees and letters of credit · Proposed" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide dp-fields">
+          <legend>II · Operating results</legend>
+          <small>Use three consecutive March year ends. Enter operating expenses before depreciation, interest and tax.</small>
+          <div class="cma-row"><strong>Net sales</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="sales0" name="sales0" inputmode="decimal" maxlength="22" value="5000000" aria-label="Net sales · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="sales1" name="sales1" inputmode="decimal" maxlength="22" value="6000000" aria-label="Net sales · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="sales2" name="sales2" inputmode="decimal" maxlength="22" value="7000000" aria-label="Net sales · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Operating expenses</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="expenses0" name="expenses0" inputmode="decimal" maxlength="22" value="4000000" aria-label="Operating expenses · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="expenses1" name="expenses1" inputmode="decimal" maxlength="22" value="4700000" aria-label="Operating expenses · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="expenses2" name="expenses2" inputmode="decimal" maxlength="22" value="5400000" aria-label="Operating expenses · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Depreciation</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="dep0" name="dep0" inputmode="decimal" maxlength="22" value="100000" aria-label="Depreciation · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="dep1" name="dep1" inputmode="decimal" maxlength="22" value="100000" aria-label="Depreciation · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="dep2" name="dep2" inputmode="decimal" maxlength="22" value="100000" aria-label="Depreciation · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Interest</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="interest0" name="interest0" inputmode="decimal" maxlength="22" value="100000" aria-label="Interest · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="interest1" name="interest1" inputmode="decimal" maxlength="22" value="100000" aria-label="Interest · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="interest2" name="interest2" inputmode="decimal" maxlength="22" value="100000" aria-label="Interest · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Tax</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="tax0" name="tax0" inputmode="decimal" maxlength="22" value="200000" aria-label="Tax · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="tax1" name="tax1" inputmode="decimal" maxlength="22" value="275000" aria-label="Tax · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="tax2" name="tax2" inputmode="decimal" maxlength="22" value="350000" aria-label="Tax · Projection" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide dp-fields">
+          <legend>III · Long-term balances</legend>
+          <small>Use closing book values. Enter negative net worth with a minus sign. This simplified model assumes all non-current liabilities are debt.</small>
+          <div class="cma-row"><strong>Net non-current assets</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="fixed0" name="fixed0" inputmode="decimal" maxlength="22" value="2000000" aria-label="Net non-current assets · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="fixed1" name="fixed1" inputmode="decimal" maxlength="22" value="2400000" aria-label="Net non-current assets · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="fixed2" name="fixed2" inputmode="decimal" maxlength="22" value="2900000" aria-label="Net non-current assets · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Non-current debt</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="debt0" name="debt0" inputmode="decimal" maxlength="22" value="1000000" aria-label="Non-current debt · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="debt1" name="debt1" inputmode="decimal" maxlength="22" value="1000000" aria-label="Non-current debt · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="debt2" name="debt2" inputmode="decimal" maxlength="22" value="1000000" aria-label="Non-current debt · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Net worth</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="equity0" name="equity0" inputmode="text" maxlength="22" value="1600000" aria-label="Net worth · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="equity1" name="equity1" inputmode="text" maxlength="22" value="2200000" aria-label="Net worth · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="equity2" name="equity2" inputmode="text" maxlength="22" value="2900000" aria-label="Net worth · Projection" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="wide dp-fields">
+          <legend>IV · Current assets and liabilities</legend>
+          <small>Enter each liability once. Remaining current liabilities exclude trade payables, current maturities of debt and working capital borrowing.</small>
+          <div class="cma-row"><strong>Inventory</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="stock0" name="stock0" inputmode="decimal" maxlength="22" value="1200000" aria-label="Inventory · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="stock1" name="stock1" inputmode="decimal" maxlength="22" value="1400000" aria-label="Inventory · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="stock2" name="stock2" inputmode="decimal" maxlength="22" value="1600000" aria-label="Inventory · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Trade receivables</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="debtors0" name="debtors0" inputmode="decimal" maxlength="22" value="900000" aria-label="Trade receivables · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="debtors1" name="debtors1" inputmode="decimal" maxlength="22" value="1200000" aria-label="Trade receivables · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="debtors2" name="debtors2" inputmode="decimal" maxlength="22" value="1500000" aria-label="Trade receivables · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Cash and bank</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="cash0" name="cash0" inputmode="decimal" maxlength="22" value="200000" aria-label="Cash and bank · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="cash1" name="cash1" inputmode="decimal" maxlength="22" value="200000" aria-label="Cash and bank · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="cash2" name="cash2" inputmode="decimal" maxlength="22" value="200000" aria-label="Cash and bank · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Other current assets</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="other0" name="other0" inputmode="decimal" maxlength="22" value="100000" aria-label="Other current assets · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="other1" name="other1" inputmode="decimal" maxlength="22" value="100000" aria-label="Other current assets · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="other2" name="other2" inputmode="decimal" maxlength="22" value="100000" aria-label="Other current assets · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Trade payables</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="creditors0" name="creditors0" inputmode="decimal" maxlength="22" value="600000" aria-label="Trade payables · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="creditors1" name="creditors1" inputmode="decimal" maxlength="22" value="700000" aria-label="Trade payables · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="creditors2" name="creditors2" inputmode="decimal" maxlength="22" value="800000" aria-label="Trade payables · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Current maturities of debt</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="maturities0" name="maturities0" inputmode="decimal" maxlength="22" value="0" aria-label="Current maturities of debt · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="maturities1" name="maturities1" inputmode="decimal" maxlength="22" value="0" aria-label="Current maturities of debt · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="maturities2" name="maturities2" inputmode="decimal" maxlength="22" value="0" aria-label="Current maturities of debt · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Remaining current liabilities</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="due0" name="due0" inputmode="decimal" maxlength="22" value="200000" aria-label="Remaining current liabilities · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="due1" name="due1" inputmode="decimal" maxlength="22" value="200000" aria-label="Remaining current liabilities · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="due2" name="due2" inputmode="decimal" maxlength="22" value="200000" aria-label="Remaining current liabilities · Projection" spellcheck="false"></span></label>
+          </div>
+          <div class="cma-row"><strong>Working capital borrowing</strong>
+            <label class="field"><span>Actual</span><span class="control"><input id="bank0" name="bank0" inputmode="decimal" maxlength="22" value="1000000" aria-label="Working capital borrowing · Actual" spellcheck="false"></span></label>
+            <label class="field"><span>Estimate</span><span class="control"><input id="bank1" name="bank1" inputmode="decimal" maxlength="22" value="1200000" aria-label="Working capital borrowing · Estimate" spellcheck="false"></span></label>
+            <label class="field"><span>Projection</span><span class="control"><input id="bank2" name="bank2" inputmode="decimal" maxlength="22" value="1400000" aria-label="Working capital borrowing · Projection" spellcheck="false"></span></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="entry-foot"><a class="jump" href="#results">View results ↓</a><small id="scope">Your figures stay in this tab.</small><button class="link" type="button" id="clear">Clear values</button></div>
+    </section>
+    <section class="summary" id="results" tabindex="-1" aria-label="Calculation results">
+      <p id="problem" role="alert" hidden></p>
+      <div id="answer" hidden>
+        <div aria-live="polite" aria-atomic="true"><h2 id="metric"></h2><strong id="value"></strong></div>
+        <div id="visual"></div>
+        <dl id="breakdown"></dl>
+        <p id="explanation"></p>
+        <button type="button" class="btn primary" id="download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CMA workbook</button>
+      </div>
+    </section>
+  </div>
+  <p class="calc-note">Example values are shown on first use. Results are estimates. Verify the inputs and assumptions before relying on them.</p>
+  <section id="report" hidden>
+    <h2>Workbook preview</h2>
+    <div id="schedules"></div>
+  </section>
+  <section class="method">
+    <h2>How to prepare CMA data for a bank loan</h2>
+    <div><p>For an actual year ending in March 2026, enter estimates for March 2027 and projections for March 2028. Each year’s assets must equal liabilities plus net worth. A difference identifies the year to correct before export.</p>
+    <p>In Form V, subtract ₹10 lakh of current liabilities excluding working capital bank debt from ₹34 lakh of current assets. The gap is ₹24 lakh. The Method II minimum net working capital (NWC) is ₹8.5 lakh, so the ceiling is ₹15.5 lakh.</p>
+    <p>The business projects ₹10 lakh in NWC. Subtracting that from the gap gives ₹14 lakh of projected borrowing. This draft uses the lower of ₹15.5 lakh and ₹14 lakh as maximum permissible bank finance (MPBF). The proposed ₹16 lakh limit is ₹2 lakh above that result.</p>
+    <p>Form VI shows a ₹7 lakh increase in net worth and ₹10.5 lakh profit after tax. Check the ₹3.5 lakh difference against capital, distributions and reserves. These figures alone cannot explain the cause.</p>
+    <p class="references">This draft follows a <a href="https://forestsclearance.nic.in/writereaddata/eds_UA/2014_27_15_Nov_2022_161353327_edsletter_151308.pdf#page=27" rel="noopener noreferrer" target="_blank">worked Form V example</a>. The <a href="https://rbi.org.in/scripts/AnnualReportPublications.aspx?Id=6" rel="noopener noreferrer" target="_blank">RBI’s account of lending policy, paragraph 1.26</a> explains why banks can use different methods. Confirm your lender’s requirements.</p></div>
+  </section>
+  <section class="answers">
+    <h2>Common questions</h2>
+    <details><summary>What information do I need for a CMA report?</summary><p>Gather existing and proposed limits, amounts outstanding, the latest March accounts and the next two years of assumptions. Use the same units across all three periods. Review the operating results and balance sheets before comparing funding needs.</p></details>
+    <details><summary>What does the ₹2 lakh difference in the example mean?</summary><p>The proposal is ₹16 lakh and Form V shows ₹14 lakh. Change the proposed limit to ₹14 lakh to see the difference disappear. The operating projection stays the same. Use the <a href="../mpbf-calculator/">Tandon method comparison</a> to explore how a different financing method changes the ceiling.</p></details>
+    <details><summary>How does Form V handle rounding and shortfalls?</summary><p>Method II assumes 25% of all current assets as minimum NWC, with no separate adjustment for export receivables. We round the 75% share to the nearest paisa, rounding ties up, and assign the remainder to minimum NWC. Negative ceilings become zero. A shortfall is the amount by which NWC falls below the minimum. Method I appears as a separate ceiling for comparison.</p></details>
+    <details><summary>Why is there a warning if my balance sheets balance?</summary><p>The balance checks compare assets with liabilities plus net worth. We separately compare borrowing with the model and Form I limits. A proposal may include headroom above expected use. Check the dates and lender terms before interpreting any difference.</p></details>
+    <details><summary>Is this CMA workbook ready for submission to my bank?</summary><p>Use the eight tabs as a working draft. They contain the summary, Forms I to VI and ratios as calculated values. Banks may require additional years, ageing schedules, audited figures or a different template.</p></details>
+    <details><summary>Does the generator forecast sales or profit?</summary><p>You supply each year’s assumptions. The tool calculates earnings and checks both sides of each balance sheet. It cannot verify the forecasts or determine loan approval.</p></details>
+    <details><summary>How are ratios calculated?</summary><p>Current ratio divides current assets by current liabilities. Debt to net worth includes non-current debt, its current maturities and working capital borrowing. Net profit margin divides profit after tax by net sales. A zero or negative denominator gives N/A.</p></details>
+    <details><summary>Can I see individual sources and applications?</summary><p>Form VI reports net changes only. Use the <a href="../fund-flow-statement/">fund flow statement</a> for a detailed breakdown of operating funds, asset purchases, loan proceeds and repayments.</p></details>
+  </section>
+  <nav class="related" aria-label="Related tools"><a href="../tools/">All tools</a>
+    <a href="../mpbf-calculator/">MPBF calculator</a>
+    <a href="../fund-flow-statement/">Fund flow statement</a>
+    <a href="../drawing-power-calculator/">Drawing power calculator</a>
+    <a href="../dscr-calculator/">DSCR calculator</a>
+    <a href="../collateral-coverage-calculator/">Collateral coverage calculator</a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <div class="footer-brand">
+        <a class="brand" href="../"><img src="../favicon.svg" width="36" height="36" alt="">RemovePaper</a>
+        <p>Free tools for everyday office work. No account or uploads needed.</p>
+        <a class="browse-link" href="../tools/">Explore all 74 tools <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+      </div>
+      <div>
+        <h2>Documents</h2>
+        <a href="../tools/#organise">Organise PDFs</a>
+        <a href="../tools/#prepare">Edit PDFs</a>
+        <a href="../tools/#convert">Convert files</a>
+        <a href="../tools/#forms">Forms &amp; metadata</a>
+      </div>
+      <div>
+        <h2>Office tools</h2>
+        <a href="../tools/#images">Signatures &amp; stamps</a>
+        <a href="../tools/#accounts">Banking &amp; GST</a>
+        <a href="../tools/#audit">Audit &amp; receivables</a>
+        <a href="../tools/#company">Company meetings &amp; filings</a>
+        <a href="../tools/#tax">Tax calculators</a>
+        <a href="../tools/#finance">Finance calculators</a>
+      </div>
+      <div>
+        <h2>Help &amp; policies</h2>
+        <a href="../privacy/">Privacy policy</a>
+        <a href="../terms/">Terms of use</a>
+        <a href="../privacy/#contact">Contact or report misuse</a>
+        <a href="https://github.com/Krishna-040893/background-remover">Open source under the MIT licence</a>
+      </div>
+    </div>
+    <div class="company-details">
+      <div>
+        <a href="https://www.blazenlabs.com/">BLAZEN LABS (OPC) PRIVATE LIMITED</a>
+        <p>CIN U62011TZ2026OPC038913</p>
+      </div>
+      <div>
+        <strong>Registered office</strong>
+        <p>62, Second Floor, Sarojini Street, Ramnagar Coimbatore,<br> Coimbatore South, Coimbatore 641009, Tamil Nadu, India</p>
+      </div>
+      <address>
+        <strong>Queries and grievances</strong>
+        <p>Krishna, Grievance Officer<br><a href="tel:+919629514635">+91 96295 14635</a> · <a href="mailto:contact@blazenlabs.com">contact@blazenlabs.com</a></p>
+      </address>
+    </div>
+    <div class="footer-end">
+      <p><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg><span>Calculations run in your browser. The host may log visits, including IP addresses.</span></p>
+      <a href="#top">Back to top <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

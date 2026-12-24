@@ -31,11 +31,7 @@ function drawSignature(source, options, { width, height, trim, clean, jpg }) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
-  const ctx = canvas.getContext('2d');
-  if (jpg || options.bg) {
-    ctx.fillStyle = options.bg ? `rgb(${options.bg.join(',')})` : '#fff';
-    ctx.fillRect(0, 0, width, height);
-  }
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
   ctx.imageSmoothingQuality = 'high';
   const dx = Math.floor((width - dw) / 2), dy = Math.floor((height - dh) / 2);
   if (!clean || options.keep) {
@@ -57,6 +53,17 @@ function drawSignature(source, options, { width, height, trim, clean, jpg }) {
     wc.putImageData(data, 0, 0);
     ctx.drawImage(work, dx, dy, dw, dh);
     work.width = work.height = 0;
+  }
+  // Inspect the final scaled pixels before flattening onto white or a chosen colour.
+  const pixels = ctx.getImageData(dx, dy, dw, dh).data;
+  let alpha = 3;
+  while (alpha < pixels.length && !pixels[alpha]) alpha += 4;
+  if (alpha >= pixels.length) throw new Error('The resized image is fully transparent. Choose another image or increase the dimensions.');
+  const bg = (clean || options.keep) && options.bg;
+  if (jpg || bg) {
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.fillStyle = bg ? `rgb(${bg.join(',')})` : '#fff';
+    ctx.fillRect(0, 0, width, height);
   }
   return canvas;
 }
@@ -209,6 +216,10 @@ function createResizer(root, stamp = false) {
 
   const get = id => (standalone ? document : root).querySelector('#' + id);
   const proof = get('proof-image');
+  const fileStatus = document.createElement('p');
+  fileStatus.setAttribute('role','status');
+  fileStatus.className = 'small';
+  get('file-error').after(fileStatus);
   const status = get('resize-status');
   const save = get('save');
   let source, options, result, resultUrl, timer, version = 0, readId = 0;
@@ -247,7 +258,8 @@ function createResizer(root, stamp = false) {
     const trim = get('trim').checked, clean = get('clean').checked;
     const format = jpg ? 'JPG' : 'PNG';
     save.textContent = 'Download ' + format;
-    get('format-tip').textContent = options?.bg ? 'Uses the solid colour from the background remover.'
+    get('format-tip').textContent = !clean && !options?.keep ? 'Keeps the original paper. Padding is '+(jpg?'white.':'transparent.')
+      : options?.bg ? 'Uses the solid colour from the background remover.'
       : jpg ? 'White background. Quality adjusts to fit your limit.'
       : 'Keeps transparency. PNG is lossless and may exceed the limit.';
     for (const b of root.querySelectorAll('[data-size], [data-kb]')) {
@@ -321,7 +333,7 @@ function createResizer(root, stamp = false) {
     source = options = null;
     get('loaded').hidden = true;
     if (standalone) document.body.classList.remove('editing');
-    get('file-error').textContent = '';
+    get('file-error').textContent = fileStatus.textContent = '';
     get('clean').disabled = false;
     get('actual').setAttribute('aria-pressed', 'false');
     proof.classList.remove('actual');
@@ -335,7 +347,7 @@ function createResizer(root, stamp = false) {
     get('loaded').hidden = false;
     get('source-name').textContent = `${item.name} · ${item.w} × ${item.h} px`;
     get('clean').disabled = opts.keep;
-    if (opts.keep) get('file-error').textContent = 'Existing transparency preserved.';
+    if (opts.keep) fileStatus.textContent = 'Existing transparency preserved.';
     update();
   }
 
@@ -380,16 +392,22 @@ function createResizer(root, stamp = false) {
     if (!files?.length) return;
     const file = files[0];
     const error = get('file-error');
+    const loadingId = ++readId;
+    function rejected(message) {
+      fileStatus.textContent = options?.keep ? 'Existing transparency preserved.' : '';
+      error.textContent = message + (source ? ' Your current image is unchanged.' : '');
+    }
     const reason = files.length > 1 ? 'Please choose one signature at a time.' : PaperImage.rejectReason(file);
-    if (reason) { readId++; error.textContent = reason; return; }
-    clear();
-    const loadingId = readId;
-    error.textContent = 'Reading image…';
+    if (reason) { rejected(reason); return; }
+    error.textContent = '';
+    fileStatus.textContent = 'Reading image…';
     const url = URL.createObjectURL(file);
     const item = await PaperImage.readImage(url);
-    if (loadingId !== readId || item.error) {
+    const empty = !item.error && item.analysis.cutout && item.w === item.preview.width && item.h === item.preview.height &&
+      !item.preview.data.some((value,i) => i % 4 === 3 && value);
+    if (loadingId !== readId || item.error || empty) {
       URL.revokeObjectURL(url);
-      if (loadingId === readId) error.textContent = item.error;
+      if (loadingId === readId) rejected(item.error || 'This image is fully transparent. Choose another image.');
       return;
     }
     open({ ...item, url, name: file.name || 'signature' }, {

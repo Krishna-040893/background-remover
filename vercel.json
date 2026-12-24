@@ -3,6 +3,126 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/pdf-ocr/index.html",
+      "destination": "https://removepaper.com/pdf-ocr/",
+      "permanent": true
+    },
+    {
+      "source": "/redact-pdf/index.html",
+      "destination": "https://removepaper.com/redact-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/compress-pdf/index.html",
+      "destination": "https://removepaper.com/compress-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/unlock-pdf/index.html",
+      "destination": "https://removepaper.com/unlock-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-refund-calculator/index.html",
+      "destination": "https://removepaper.com/gst-refund-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/gstr-9-annual-return-helper/index.html",
+      "destination": "https://removepaper.com/gstr-9-annual-return-helper/",
+      "permanent": true
+    },
+    {
+      "source": "/salary-tds-calculator/index.html",
+      "destination": "https://removepaper.com/salary-tds-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/professional-tax-calculator/index.html",
+      "destination": "https://removepaper.com/professional-tax-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-place-of-supply/index.html",
+      "destination": "https://removepaper.com/gst-place-of-supply/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-tcs-calculator/index.html",
+      "destination": "https://removepaper.com/gst-tcs-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-tds-calculator/index.html",
+      "destination": "https://removepaper.com/gst-tds-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/e-way-bill-validity-calculator/index.html",
+      "destination": "https://removepaper.com/e-way-bill-validity-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/quorum-calculator/index.html",
+      "destination": "https://removepaper.com/quorum-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/roc-annual-filing-due-date-calculator/index.html",
+      "destination": "https://removepaper.com/roc-annual-filing-due-date-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/roc-annual-filing-fee-calculator/index.html",
+      "destination": "https://removepaper.com/roc-annual-filing-fee-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/adt-1-due-date-calculator/index.html",
+      "destination": "https://removepaper.com/adt-1-due-date-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/mgt-14-due-date-calculator/index.html",
+      "destination": "https://removepaper.com/mgt-14-due-date-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/resolution-voting-calculator/index.html",
+      "destination": "https://removepaper.com/resolution-voting-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/meeting-notice-calculator/index.html",
+      "destination": "https://removepaper.com/meeting-notice-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/agm-due-date-calculator/index.html",
+      "destination": "https://removepaper.com/agm-due-date-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/duplicate-invoice-finder/index.html",
+      "destination": "https://removepaper.com/duplicate-invoice-finder/",
+      "permanent": true
+    },
+    {
+      "source": "/voucher-sequence-gap-checker/index.html",
+      "destination": "https://removepaper.com/voucher-sequence-gap-checker/",
+      "permanent": true
+    },
+    {
+      "source": "/receivables-ageing-analysis/index.html",
+      "destination": "https://removepaper.com/receivables-ageing-analysis/",
+      "permanent": true
+    },
+    {
+      "source": "/audit-sampling/index.html",
+      "destination": "https://removepaper.com/audit-sampling/",
+      "permanent": true
+    },
+    {
       "source": "/privacy/index.html",
       "destination": "https://removepaper.com/privacy/",
       "permanent": true
@@ -23,8 +143,253 @@
       "permanent": true
     },
     {
+      "source": "/signature-background-remover/index.html",
+      "destination": "https://removepaper.com/signature-background-remover/",
+      "permanent": true
+    },
+    {
       "source": "/signature-resizer/index.html",
       "destination": "https://removepaper.com/signature-resizer/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/index.html",
+      "destination": "https://removepaper.com/tools/",
+      "permanent": true
+    },
+    {
+      "source": "/merge-pdf/index.html",
+      "destination": "https://removepaper.com/merge-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/split-pdf/index.html",
+      "destination": "https://removepaper.com/split-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/rotate-pdf/index.html",
+      "destination": "https://removepaper.com/rotate-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/reorder-pdf/index.html",
+      "destination": "https://removepaper.com/reorder-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/extract-pdf-pages/index.html",
+      "destination": "https://removepaper.com/extract-pdf-pages/",
+      "permanent": true
+    },
+    {
+      "source": "/delete-pdf-pages/index.html",
+      "destination": "https://removepaper.com/delete-pdf-pages/",
+      "permanent": true
+    },
+    {
+      "source": "/images-to-pdf/index.html",
+      "destination": "https://removepaper.com/images-to-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-images/index.html",
+      "destination": "https://removepaper.com/pdf-to-images/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-to-excel/index.html",
+      "destination": "https://removepaper.com/pdf-to-excel/",
+      "permanent": true
+    },
+    {
+      "source": "/add-page-numbers/index.html",
+      "destination": "https://removepaper.com/add-page-numbers/",
+      "permanent": true
+    },
+    {
+      "source": "/watermark-pdf/index.html",
+      "destination": "https://removepaper.com/watermark-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/add-text-to-pdf/index.html",
+      "destination": "https://removepaper.com/add-text-to-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/overlay-pdf/index.html",
+      "destination": "https://removepaper.com/overlay-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/resize-pdf/index.html",
+      "destination": "https://removepaper.com/resize-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/crop-pdf/index.html",
+      "destination": "https://removepaper.com/crop-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/flatten-pdf/index.html",
+      "destination": "https://removepaper.com/flatten-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/edit-pdf-metadata/index.html",
+      "destination": "https://removepaper.com/edit-pdf-metadata/",
+      "permanent": true
+    },
+    {
+      "source": "/hsn-sac-search/index.html",
+      "destination": "https://removepaper.com/hsn-sac-search/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-calculator/index.html",
+      "destination": "https://removepaper.com/gst-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-interest-late-fee-calculator/index.html",
+      "destination": "https://removepaper.com/gst-interest-late-fee-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-reverse-charge-calculator/index.html",
+      "destination": "https://removepaper.com/gst-reverse-charge-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/gst-composition-calculator/index.html",
+      "destination": "https://removepaper.com/gst-composition-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/tds-calculator/index.html",
+      "destination": "https://removepaper.com/tds-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/emi-calculator/index.html",
+      "destination": "https://removepaper.com/emi-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/dscr-calculator/index.html",
+      "destination": "https://removepaper.com/dscr-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/break-even-calculator/index.html",
+      "destination": "https://removepaper.com/break-even-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-ratios/index.html",
+      "destination": "https://removepaper.com/financial-ratios/",
+      "permanent": true
+    },
+    {
+      "source": "/irr-npv-calculator/index.html",
+      "destination": "https://removepaper.com/irr-npv-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/depreciation-calculator/index.html",
+      "destination": "https://removepaper.com/depreciation-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/cash-flow-statement/index.html",
+      "destination": "https://removepaper.com/cash-flow-statement/",
+      "permanent": true
+    },
+    {
+      "source": "/drawing-power-calculator/index.html",
+      "destination": "https://removepaper.com/drawing-power-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/mpbf-calculator/index.html",
+      "destination": "https://removepaper.com/mpbf-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/fund-flow-statement/index.html",
+      "destination": "https://removepaper.com/fund-flow-statement/",
+      "permanent": true
+    },
+    {
+      "source": "/cma-report-generator/index.html",
+      "destination": "https://removepaper.com/cma-report-generator/",
+      "permanent": true
+    },
+    {
+      "source": "/collateral-coverage-calculator/index.html",
+      "destination": "https://removepaper.com/collateral-coverage-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/interest-during-construction-calculator/index.html",
+      "destination": "https://removepaper.com/interest-during-construction-calculator/",
+      "permanent": true
+    },
+    {
+      "source": "/project-sensitivity-analysis/index.html",
+      "destination": "https://removepaper.com/project-sensitivity-analysis/",
+      "permanent": true
+    },
+    {
+      "source": "/project-viability-scorecard/index.html",
+      "destination": "https://removepaper.com/project-viability-scorecard/",
+      "permanent": true
+    },
+    {
+      "source": "/bank-statement-converter/index.html",
+      "destination": "https://removepaper.com/bank-statement-converter/",
+      "permanent": true
+    },
+    {
+      "source": "/tally-export/index.html",
+      "destination": "https://removepaper.com/tally-export/",
+      "permanent": true
+    },
+    {
+      "source": "/annual-financial-summary/index.html",
+      "destination": "https://removepaper.com/annual-financial-summary/",
+      "permanent": true
+    },
+    {
+      "source": "/gstr-1-reconciliation/index.html",
+      "destination": "https://removepaper.com/gstr-1-reconciliation/",
+      "permanent": true
+    },
+    {
+      "source": "/gstr-2b-reconciliation/index.html",
+      "destination": "https://removepaper.com/gstr-2b-reconciliation/",
+      "permanent": true
+    },
+    {
+      "source": "/pdf-bundle-builder/index.html",
+      "destination": "https://removepaper.com/pdf-bundle-builder/",
+      "permanent": true
+    },
+    {
+      "source": "/add-bookmarks-to-pdf/index.html",
+      "destination": "https://removepaper.com/add-bookmarks-to-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/add-qr-code-to-pdf/index.html",
+      "destination": "https://removepaper.com/add-qr-code-to-pdf/",
+      "permanent": true
+    },
+    {
+      "source": "/fill-pdf-form/index.html",
+      "destination": "https://removepaper.com/fill-pdf-form/",
       "permanent": true
     },
     {
